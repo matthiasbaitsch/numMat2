@@ -57,9 +57,10 @@ unter `bausteine/`, das Lernpfad-Skript setzt sie zum Book in `lernpfad/skript/c
 - Kästen mit Rechenvorschriften (`framed`) als Definitionen `#def-euler`, `#def-halbschritt`, `#def-runge-kutta`, Bild
   und Formel untereinander. Anfangswertproblem als `#def-anfangswertproblem`, Beispiele als `#exm-…`.
 - Bild `halbschritt-integration-2` war nicht referenziert, jetzt aus dem Beispiel zum Halbschrittverfahren.
-- MATLAB-Code (`00-pics/matlab`) und Mathematica-Notebook zum Richtungsfeld in `skript/bilder/orig/`.
+- Richtungsfeld `beispiel-dgl` (vorher Mathematica) und `numerische-loesung` (vorher MATLAB) als ausgeführte Python-Zellen im Skript, MATLAB-Code und Mathematica-Notebook nicht übernommen.
 - Korrekturen:
   - Beispiel Anfangswertproblem: $F(x, y) = x - y$ statt $y - x$ (passt zur Differentialgleichung und zur Lösung).
+  - Richtungsfeld zum Beispiel Anfangswertproblem: Lösung mit $y(0) = 1$ wie im Text statt $y(0) = 1/2$.
   - Leonhard statt Leonard Euler.
 
 ## Bewegung von Massepunkten
@@ -75,8 +76,7 @@ unter `bausteine/`, das Lernpfad-Skript setzt sie zum Book in `lernpfad/skript/c
 
 ## Anfangswertprobleme mit mehreren unbekannten Funktionen
 
-- Abbildungen `flowfield-*` mit dem `trim` aus dem LaTeX (50 75 45 75 bp bei 150 dpi) per `magick -crop`
-  zugeschnitten, Originale in `orig/`.
+- Abbildungen `flowfield` und `flowfield-all` (vorher MATLAB) als ausgeführte Python-Zellen im Skript, MATLAB-Code nicht übernommen. `flowfield` ist eine Abbildung mit drei Teilbildern und Farbskala statt drei Bildern. Startpunkte für `flowfield-all` bei $-7 \leq x_2 \leq 5$ statt $-7 \leq x_2 \leq 7$ (Partikel von unten füllen das Gebiet unten rechts, oben ist es ohnehin dicht), Pfade nach der Zeit eingefärbt (Farbskala 0 bis 20 s, fast alle Partikel verlassen das Gebiet in dieser Zeit), Bildunterschrift um "Die Farbe gibt den Zeitpunkt an." ergänzt.
 - Rechenvorschrift Euler für Systeme als `#def-euler-system`, Verweis auf das Kapitel zu einer unbekannten
   Funktion mit `@sec-anfangswertprobleme`.
 - Abschnitt „Anwendungen“ (SIR-Modell, Massepunktsysteme) weggelassen, im Original nur „TODO“ (siehe `todo.md`).

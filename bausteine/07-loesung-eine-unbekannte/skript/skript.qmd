@@ -1,3 +1,18 @@
+```{python}
+#| include: false
+import sys; from pathlib import Path; exec(open(Path(sys.prefix).parent / "_setup.py").read())
+
+
+def plot_slope_field(ax, F, xs, ys, length, **kwargs):
+    # Slope field of y' = F(x, y): segments of the given length through the points of the grid xs × ys,
+    # the axes need equal scaling for the lengths to be equal
+    X, Y = np.meshgrid(xs, ys)
+    S = F(X, Y)
+    dx = length / 2 / np.sqrt(1 + S**2)
+    dy = S * dx
+    ax.plot(np.vstack([(X - dx).ravel(), (X + dx).ravel()]), np.vstack([(Y - dy).ravel(), (Y + dy).ravel()]), **kwargs)
+```
+
 In diesem Kapitel beginnen wir mit dem einfachsten Fall von Anfangswertproblemen: Anfangswertprobleme erster Ordnung (es kommen nur erste Ableitungen vor) mit einer unbekannten Funktion.
 
 ## Anfangswertprobleme erster Ordnung
@@ -49,7 +64,26 @@ Zur Probe betrachten wir die Stelle $x = 1$. Dort hat die Lösung den Wert $y(1)
 
 In @fig-beispiel-dgl sind das Richtungsfeld und die Lösungsfunktion des Anfangswertproblems dargestellt.
 
-![Richtungsfeld und Lösung des Anfangswertproblems](bilder/beispiel-dgl.svg){#fig-beispiel-dgl width="45%"}
+```{python}
+#| label: fig-beispiel-dgl
+#| fig-cap: Richtungsfeld und Lösung des Anfangswertproblems
+#| fig-width: 4
+#| fig-height: 4
+#| out-width: 45%
+F = lambda x, y: x - y
+x = np.linspace(0, 1, 200)
+grid = np.linspace(0, 1, 9)
+X, Y = np.meshgrid(grid, grid)
+
+fig, ax = plt.subplots()
+plot_slope_field(ax, F, grid, grid, 0.09, color="C0", linewidth=1.5)
+ax.plot(X.ravel(), Y.ravel(), "o", color="C0", markersize=3)
+ax.plot(x, x + 2 * np.exp(-x) - 1, color="C1", linewidth=2.5)
+ax.set_aspect("equal")
+ax.set_xlabel("$x$")
+ax.set_ylabel("$y$")
+plt.show()
+```
 :::
 
 Wir halten fest:
@@ -64,7 +98,38 @@ Wir halten fest:
 
 Bei der numerischen Lösung von Anfangswertproblemen gibt man sich damit zufrieden, Funktionswerte der Lösungsfunktion an einzelnen Stellen $x_i$ durch Werte $y_i$ anzunähern. Je besser die Näherungslösung ist, umso näher liegen die berechneten Zahlen $y_i$ an der exakten Lösung $y(x_i)$. @fig-numerische-loesung zeigt eine solche numerische Lösung zusammen mit der exakten Lösung des Anfangswertproblems.
 
-![Numerische Lösung eines Anfangswertproblems für $0 \leq x \leq 2$. Es wird eine feste Schrittweite von $h = x_{i+1} - x_i = 0.2$ verwendet. Zu erkennen ist, dass die Punkte $(x_i, y_i)$ nicht auf dem Graphen der exakten Lösung liegen.](bilder/numerische-loesung.svg){#fig-numerische-loesung width="70%"}
+```{python}
+#| label: fig-numerische-loesung
+#| fig-cap: 'Numerische Lösung eines Anfangswertproblems für $0 \leq x \leq 2$. Es wird eine feste Schrittweite von $h = x_{i+1} - x_i = 0.2$ verwendet. Zu erkennen ist, dass die Punkte $(x_i, y_i)$ nicht auf dem Graphen der exakten Lösung liegen.'
+#| fig-width: 6
+#| fig-height: 3.5
+#| out-width: 70%
+F = lambda x, y: np.sin(2 * np.pi * x) + y
+x = np.linspace(0, 2, 400)
+y = (2 * np.pi * np.exp(x) - 2 * np.pi * np.cos(2 * np.pi * x) - np.sin(2 * np.pi * x)) / (1 + 4 * np.pi**2)
+
+# Half-step method with h = 0.2
+h = 0.2
+xi = np.linspace(0, 2, 11)
+yi = np.zeros_like(xi)
+for i in range(len(xi) - 1):
+    k1 = F(xi[i], yi[i])
+    k2 = F(xi[i] + h / 2, yi[i] + h / 2 * k1)
+    yi[i + 1] = yi[i] + h * k2
+
+fig, ax = plt.subplots()
+plot_slope_field(ax, F, np.linspace(0, 2, 21), np.linspace(0, 1.1, 12), 0.07, color="C0", alpha=0.5, linewidth=1)
+ax.plot(x, y, color="C1", linewidth=2.5, label="Exakt")
+ax.plot(xi, yi, "-o", color="navy", markerfacecolor="white", label="Numerisch")
+ax.set_aspect("equal")
+ax.set_xlim(0, 2)
+ax.set_ylim(0, 1.1)
+ax.set_xticks(xi)
+ax.set_xlabel("$x$")
+ax.set_ylabel("$y$")
+ax.legend(loc="upper left")
+plt.show()
+```
 
 Um eine numerische Lösung zu bestimmen, benötigen wir also
 
