@@ -1,4 +1,4 @@
-render: render-aufgaben render-folien render-veranstaltung render-skript
+render: render-aufgaben render-folien render-veranstaltung render-skript write-teacher-link-pages
 
 # Executed {python} cells run in the Python environment of the root folder (copy of the template, see copy-templates)
 QUARTO = uv run --group render quarto
@@ -19,8 +19,12 @@ render-veranstaltung:
 render-skript:
 	$(QUARTO) render lernpfad/skript
 
-# Check the published pages from the link page of loi-moi (written by render-aufgaben) and the links on them, with
-# lychee (brew install lychee), also run on GitHub after deploying
+# Teacher link pages of loi-moi (links.html, links-site.html in lernpfad/), not published
+write-teacher-link-pages:
+	quarto run _extensions/matthiasbaitsch/loimoi/write-teacher-link-pages.ts lernpfad
+
+# Check the published pages from the link page of loi-moi (written by write-teacher-link-pages) and the links on
+# them, with lychee (brew install lychee), also run on GitHub after deploying
 check-links:
 	grep -o 'https://matthiasbaitsch\.github\.io/[^"<]*\.html' lernpfad/links-site.html | sort -u \
 		| xargs lychee --no-progress --max-retries 5 --retry-wait-time 10
