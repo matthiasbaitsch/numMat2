@@ -23,8 +23,7 @@ crossref:
 project:
   output-dir: __output
 
-# Für den Preview direkt in bausteine/, z.B. quarto preview bausteine/NN-teil/NN-thema/folien/folien.qmd
-# (andere Formate mit --to tinh-notes-html bzw. --to tinh-assignments-html)
+# Für den Preview direkt in bausteine/: make preview FILE=… (in VS Code Cmd+Shift+B) wählt das Format nach dem Ordner
 # Folien wie in lernpfad/folien/_quarto.yml, include-in-header in beiden Dateien gleich halten:
 # Seiten der handschriftlichen Notizen als Folien ohne Rand: #notiz("notizen/x.pdf", 3)
 # Bilder als Folien ohne Rand: #vollbild("bilder/x.jpg")

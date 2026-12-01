@@ -21,6 +21,18 @@ render-veranstaltung:
 render-skript:
 	$(QUARTO) render lernpfad/skript
 
+# Preview of one file in bausteine/ with the format of its folder (formats in the root _quarto.yml), e.g.
+# make preview FILE=bausteine/02-anfangswertprobleme/02-loesung-eine-unbekannte/folien/folien.qmd
+# In VS Code the default build task (Cmd+Shift+B, .vscode/tasks.json) runs it for the open file
+preview:
+	@case "$(FILE)" in \
+		*/folien/*) format=tinh-slides-typst ;; \
+		*/skript/*) format=tinh-notes-html ;; \
+		*/aufgaben/*) format=tinh-assignments-html ;; \
+		*) echo "FILE must be in a folder folien/, skript/ or aufgaben/: $(FILE)"; exit 1 ;; \
+	esac; \
+	$(QUARTO) preview "$(FILE)" --to $$format
+
 # Teacher link pages of loi-moi (links.html, links-site.html in lernpfad/), not published
 write-teacher-link-pages:
 	quarto run _extensions/matthiasbaitsch/loimoi/write-teacher-link-pages.ts lernpfad
