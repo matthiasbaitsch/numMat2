@@ -20,7 +20,7 @@
 [![](bilder/hidden-figures-euler.jpg)](https://youtu.be/v-pbGAts_Fg)
 :::
 ::: {.column width="72%"}
-Szene aus dem Film "Hidden Figures" (2016)
+Szene aus dem Film "Hidden Figures" (2016, englisch)
 :::
 ::::
 
@@ -31,7 +31,7 @@ Szene aus dem Film "Hidden Figures" (2016)
 [![](bilder/katherine-johnson-medal-of-freedom.jpg)](https://youtu.be/rIWJFNAN4XI)
 :::
 ::: {.column width="72%"}
-Presidential Medal of Freedom (2015)
+Presidential Medal of Freedom (2015, englisch)
 :::
 ::::
 
@@ -67,7 +67,7 @@ $$
 :::
 ::::
 
-- Eine Auswertungen von $F$: einstufiges Verfahren
+- Eine Auswertung von $F$: einstufiges Verfahren
 
 ## Euler-Verfahren als numerische Integration
 
@@ -86,21 +86,19 @@ Euler-Verfahren
 $$
   y_{i+1} = y_i + h \cdot \underbrace{F(x_i, y_i)}_{y'(x_i)}
 $$
-
-[]{.down20}
-
-Zuwachs $h \cdot F(x_i, y_i)$ approximiert das Integral, recht grob
 :::
 ::: {.column width="55%"}
 ![](bilder/euler-integration.svg)
 :::
 ::::
 
+- Zuwachs $h \cdot F(x_i, y_i)$ approximiert das Integral, aber recht grob
+
 ## Halbschrittverfahren: Idee
 
 ![](bilder/halbschritt-integration.svg){width="75%"}
 
-- Wert in der Mitte approximiert die Fläche unter $y'$ viel besser
+- Wert von $y'$ in der Mitte des Intervalls approximiert die Fläche viel besser
 
 - $y(x_{i+0.5})$ ist unbekannt: Näherung mit einem halben Euler-Schritt
 
@@ -136,6 +134,7 @@ $$
 :::
 ::: {.column width="60%"}
 []{.down40}
+
 $$
 \begin{aligned}
   k_1 &= F(x_i, y_i) \\
@@ -151,3 +150,5 @@ $$
 - Guter Kompromiss aus Genauigkeit und Aufwand
 
 - In der Praxis meist mit automatischer Schrittweitensteuerung
+
+- Vierte Ordnung: bei halber Schrittweite Fehler etwa 16-mal kleiner (Euler: halb so groß)
