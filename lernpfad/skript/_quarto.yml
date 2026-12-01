@@ -1,8 +1,12 @@
-# Vorlage für lernpfad/skript/c/_quarto.yml: Das Lernpfad-Skript setzt für den Platzhalter unter chapters die
-# Kapitel ein (Teile aus dem Feld teil in about.yaml). Eigenes Quarto-Projekt (Book), findet Extension und Brand über Symlinks in c/
 project:
   type: book
-  output-dir: ../../../__output/lernpfad/skript
+  output-dir: ../../__output/lernpfad/skript
+  pre-render: _extensions/matthiasbaitsch/loimoi/pre-render.ts
+
+# Die Kapitel (ein Kapitel je Baustein mit skript/skript.qmd, Teile aus _about.yml) schreibt loi-moi als pre-render
+# nach c/_chapters.yml, literatur.qmd hängt es ans Ende
+metadata-files:
+  - c/_chapters.yml
 
 lang: de
 engine: jupyter
@@ -23,12 +27,9 @@ book:
   date: today
   chapters:
     - index.qmd
-${chapters}
-    - literatur.qmd
 
-# Kopiert das Lernpfad-Skript aus bausteine/ nach c/
-bibliography: bibliographie.bib
-csl: style.csl
+bibliography: ../../bausteine/bibliographie.bib
+csl: ../../bausteine/style.csl
 
 # PDF mit Typst (tinh-notes-typst, Layout vorerst orange-book)
 format:

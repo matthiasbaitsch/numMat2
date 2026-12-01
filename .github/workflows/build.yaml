@@ -25,16 +25,9 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
-      # Julia only for the scripts (learning path, templates)
-      - name: Cache Julia packages
-        uses: julia-actions/cache@v2
-
+      # Julia only for skripte/copy-templates.jl (no packages)
       - name: Set up Julia
         uses: julia-actions/setup-julia@v3
-
-      - name: "Install Julia packages"
-        run: julia --project -e 'using Pkg; Pkg.instantiate()'
-        working-directory: skripte
 
       # Python environment for executed {python} cells: copy of the template in the root folder (not checked in)
       - name: Set up uv

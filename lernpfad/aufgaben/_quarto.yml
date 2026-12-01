@@ -5,6 +5,8 @@ project:
   render:
     - c/**/*.qmd
 
+lang: de
+
 execute:
   daemon: 3600
   freeze: auto

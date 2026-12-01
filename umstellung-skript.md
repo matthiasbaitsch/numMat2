@@ -1,7 +1,7 @@
 # Umstellung LaTeX-Skript → Quarto
 
 Stand: 3. November 2026. Quelle: `../../numMat/01-skript`. Die Kapitel liegen als `skript/skript.qmd` in den Themen
-unter `bausteine/`, das Lernpfad-Skript setzt sie zum Book in `lernpfad/skript/c/` zusammen.
+unter `bausteine/`, loi-moi setzt sie zum Book `lernpfad/skript` zusammen.
 
 ## Überblick
 
@@ -76,7 +76,7 @@ unter `bausteine/`, das Lernpfad-Skript setzt sie zum Book in `lernpfad/skript/c
 
 ## Anfangswertprobleme mit mehreren unbekannten Funktionen
 
-- Abbildungen `flowfield` und `flowfield-all` (vorher MATLAB) als ausgeführte Python-Zellen im Skript, MATLAB-Code nicht übernommen. `flowfield` ist eine Abbildung mit drei Teilbildern und Farbskala statt drei Bildern. Startpunkte für `flowfield-all` bei $-7 \leq x_2 \leq 5$ statt $-7 \leq x_2 \leq 7$ (Partikel von unten füllen das Gebiet unten rechts, oben ist es ohnehin dicht), Pfade nach der Zeit eingefärbt (Farbskala 0 bis 20 s, fast alle Partikel verlassen das Gebiet in dieser Zeit), Bildunterschrift um "Die Farbe gibt den Zeitpunkt an." ergänzt.
+- Abbildungen `flowfield` und `flowfield-all` (vorher MATLAB) als ausgeführte Python-Zellen im Skript, MATLAB-Code nicht übernommen. `flowfield` ist eine Abbildung mit drei Teilbildern und Farbskala statt drei Bildern. Startpunkte für `flowfield-all` bei $-7 \leq x_2 \leq 5$ statt $-7 \leq x_2 \leq 7$ (Partikel von unten füllen das Gebiet unten rechts, oben ist es ohnehin dicht), Pfade nach der Zeit eingefärbt, Bildunterschrift um "Die Farbe gibt den Zeitpunkt an." ergänzt.
 - Rechenvorschrift Euler für Systeme als `#def-euler-system`, Verweis auf das Kapitel zu einer unbekannten
   Funktion mit `@sec-anfangswertprobleme`.
 - Abschnitt „Anwendungen“ (SIR-Modell, Massepunktsysteme) weggelassen, im Original nur „TODO“ (siehe `todo.md`).

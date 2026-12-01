@@ -5,11 +5,12 @@ SOURCE_CONTENT() = [
     "bausteine/_templates/projekt.code-workspace" => workspace_name
 ]
 
-TARGET_ROOTS() = ["bausteine", "lernpfad/veranstaltung"]
+TARGET_ROOTS() = ["bausteine"]
 
 # Transform names
 function workspace_name(path, _)
-    if startswith(path, "lernpfad")
+    # Folder structure for the students, e.g. bausteine/veranstaltung/ordner-einrichten/folien/zip/numerische-mathematik/projekt-folien
+    if occursin("/zip/", path)
         return basename(path) * ".code-workspace"
     end
     # e.g. bausteine/01-grundlagen/aufgaben/projekt -> aufgaben-grundlagen

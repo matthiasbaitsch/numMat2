@@ -1,7 +1,0 @@
-teil: Anfangswertprobleme
-titel: Genauigkeit und Startwerte
-
-inhalt:
-  - Eigenschaften von Anfangswertproblemen und numerischen Verfahren
-  - Genauigkeit und Konvergenz, doppelt logarithmische Darstellung
-  - Abhängigkeit von Startwerten

@@ -3,9 +3,6 @@ render: render-aufgaben render-folien render-veranstaltung render-skript
 # Executed {python} cells run in the Python environment of the root folder (copy of the template, see copy-templates)
 QUARTO = uv run --group render quarto
 
-prepare-render:
-	cd skripte && julia -t1 --project make-learning-path.jl || exit 1
-
 # Own project, loi-moi prepares c/ from bausteine/*/assignments as pre-render
 render-aufgaben:
 	$(QUARTO) render lernpfad/aufgaben
@@ -14,12 +11,13 @@ render-aufgaben:
 render-folien:
 	$(QUARTO) render lernpfad/folien
 
-render-veranstaltung: prepare-render
-	$(QUARTO) render lernpfad/veranstaltung/c
+# Own project, loi-moi prepares c/ from bausteine/veranstaltung/*/folien as pre-render
+render-veranstaltung:
+	$(QUARTO) render lernpfad/veranstaltung
 
-# Book with its own _quarto.yml in c/ (generated from lernpfad/skript/quarto-template.yml)
-render-skript: prepare-render
-	$(QUARTO) render lernpfad/skript/c
+# Book, loi-moi prepares c/ from bausteine/*/skript as pre-render
+render-skript:
+	$(QUARTO) render lernpfad/skript
 
 # Check the published pages from the link page of loi-moi (written by render-aufgaben) and the links on them, with
 # lychee (brew install lychee), also run on GitHub after deploying
@@ -45,7 +43,7 @@ update-extension:
 	quarto use brand matthiasbaitsch/hsbo-brand --force
 
 # Copy pyproject.toml, uv.lock and workspace file from bausteine/_templates to all project folders, including the
-# folder structure for the students (lernpfad/veranstaltung/*/zip/*/projekt-*), and pyproject.toml and uv.lock to
+# folder structure for the students (bausteine/veranstaltung/*/folien/zip/*/projekt-*), and pyproject.toml and uv.lock to
 # the root folder. Workspace name in bausteine from folder and block without number (aufgaben-grundlagen), in the
 # folder structure like the folder.
 copy-templates:

@@ -9,8 +9,8 @@
   (https://youtu.be/MbV3t8TYWRU, 16:50) einbinden
 - [X]  Lernpfad-Skript: Skript-Book in `lernpfad/skript/c/` erzeugen, `make render-skript`
 - [X]  Skript-Book rendern (HTML und PDF mit Typst)
-- [ ]  Am Schluss, wenn Skript, Veranstaltung und Aufgaben ab 07 auf loi-moi laufen: `skripte/make-learning-path.jl`
-  und `make prepare-render` entfernen, `CLAUDE.md` (Notebooks, Auslieferung, Lernpfad-Skript) anpassen
+- [ ]  Am Schluss, wenn ~~Skript~~, ~~Veranstaltung~~ und Aufgaben ab 07 auf loi-moi laufen: ~~`skripte/make-learning-path.jl` und `make prepare-render` entfernen~~, ~~`CLAUDE.md` (Notebooks, Auslieferung, Lernpfad-Skript) anpassen~~
+- [ ]  `skripte/copy-templates.jl` ersetzen: Nach der Umstellung der Aufgaben 07 verteilt es nur noch die Vorlagen in die Ordnerstruktur der Studierenden (`bausteine/veranstaltung/ordner-einrichten/folien/zip/numerische-mathematik/projekt-*`) und die Umgebung in den Wurzelordner. Ordnerstruktur: loi-moi erweitern (`add` aus `/_templates/…` auch für `zip/`-Ordner, bisher nur bei der Aktion `archive`). Wurzelordner: Kopien einchecken oder `uv run --project bausteine/_templates` mit `UV_PROJECT_ENVIRONMENT` (`.venv` im Wurzelordner, weil `_setup.py` über `sys.prefix` gefunden wird; ungetestet). Danach Julia im Workflow entfernen.
 - [ ]  Lösung überlegen, wenn Skript und Folien dieselben Bilder verwenden (bisher doppelt, z.B. in 06)
 
 ## Themen
@@ -73,7 +73,7 @@ Je Thema: Skript · Folien · Aufgaben (mit Python-Musterlösung)
 - [ ]  Videos mit Matlab (A 4.2.3, A 4.2.5, A 5.2.2, A 5.2.4) durch Python-Fassungen ersetzen
 - [ ]  Zusatzthemen aus der Playlist einordnen: „NM Z 01 FVM 2D“ (https://youtu.be/ter-OxxZZqU, 4:36),
   „NM Z 02 1 Akustik FVM 1D“ (https://youtu.be/oiUoPpKUwr8, 33:39), z.B. für Studienarbeiten
-- [ ]  MATLAB-/Mathematica-Grafiken im Skript als Python-Code neu erzeugen
+- [X]  MATLAB-/Mathematica-Grafiken im Skript als Python-Code neu erzeugen
 - [ ]  Geparkt: Aufgabe Van der Pol (Stabilität als Phänomen bei den Anfangswertproblemen), Material 2.0 Blatt 6
   (`../../numMat_2.0/aufgaben/06-systeme-von-dgln/06-systeme-von-dgln.qmd`), Python-Lösung
   `../../numMat_2.0/01-uebungsaufgaben/musterloesungen/anfangswertprobleme-python/02-stabilitaet.ipynb`; ggf. als
