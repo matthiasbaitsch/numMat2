@@ -23,7 +23,10 @@ $$
 Stellen Sie dazu die Näherungen und die exakte Lösung in einem Plot dar und bestimmen Sie jeweils den Fehler bei $x = 2$.
 
 ```{python}
-F = lambda x, y: np.sin(2 * np.pi * x) + y
+def F(x, y):
+    return np.sin(2 * np.pi * x) + y
+
+
 I = [0, 2]
 h = 0.2
 y0 = 0

@@ -26,7 +26,10 @@ Testen Sie die Funktion mit der Differentialgleichung aus der Aufgabe zum Richtu
 
 ::: {.lm-solution}
 ```{python}
-F = lambda x, y: (x - y) ** 2
+def F(x, y):
+    return (x - y) ** 2
+
+
 plot_slope_field(F, [0, 1], [0, 1], 0.1)
 plt.show()
 ```

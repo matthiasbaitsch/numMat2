@@ -47,8 +47,15 @@ beta = Q_voll / np.sqrt(h_voll)
 
 def fuellhoehe(r, dauer):
     Q_0 = r / 1000 / 10000 * A_E * psi
-    Q_zu = lambda t: Q_0 if t <= dauer * 60 else 0
-    F = lambda t, h: (Q_zu(t) - beta * np.sqrt(max(h, 0))) / A
+
+    def Q_zu(t):
+        if t <= dauer * 60:
+            return Q_0
+        return 0
+
+    def F(t, h):
+        return (Q_zu(t) - beta * np.sqrt(max(h, 0))) / A
+
     t, h = rungekutta(F, [0, 24 * 3600], 10, 0)
     return t, h, np.array([Q_zu(ti) for ti in t])
 

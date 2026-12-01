@@ -41,8 +41,15 @@ in einem Plot dar. Bestimmen Sie aus den Näherungen, nach welcher Zeit die Raum
 
 ::: {.lm-solution}
 ```{python}
-for name, tau in (("Altbau", tau_alt), ("Neubau", tau_neu)):
-    F = lambda t, theta: -(theta - theta_U) / tau
+def F_alt(t, theta):
+    return -(theta - theta_U) / tau_alt
+
+
+def F_neu(t, theta):
+    return -(theta - theta_U) / tau_neu
+
+
+for name, F, tau in (("Altbau", F_alt, tau_alt), ("Neubau", F_neu, tau_neu)):
     t, theta = rungekutta(F, [0, 72], 0.1, theta_0)
     plt.plot(t, theta, label=name)
     plt.plot(t, theta_U + (theta_0 - theta_U) * np.exp(-t / tau), "k--")
@@ -58,7 +65,7 @@ Die Näherungen sind von der exakten Lösung (gestrichelt) nicht zu unterscheide
 :::
 
 ::: {.callout-tip title="Tipps für Python"}
-- Die Zeitkonstante verwenden Sie direkt in der Funktion, zum Beispiel `F = lambda t, theta: -(theta - theta_U) / tau_alt`.
+- Die Zeitkonstante verwenden Sie direkt in der Funktion, zum Beispiel `def F_alt(t, theta): return -(theta - theta_U) / tau_alt`.
 - `theta < 15` liefert ein Array mit den Werten `True` und `False`, `np.argmax(theta < 15)` den Index des ersten Werts `True`.
 :::
 :::
