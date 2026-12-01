@@ -10,3 +10,38 @@
 ```{=typst}
 #notiz("notizen/02 - Lösung für eine unbekannte Funktion.pdf", 4)
 ```
+
+## Katherine Johnson und das Euler-Verfahren
+
+[]{.up10}
+
+:::: {.columns}
+::: {.column width="28%"}
+[![](bilder/hidden-figures-euler.jpg)](https://youtu.be/v-pbGAts_Fg)
+:::
+::: {.column width="72%"}
+Szene aus dem Film "Hidden Figures" (2016)
+:::
+::::
+
+[]{.up20}
+
+:::: {.columns}
+::: {.column width="28%"}
+[![](bilder/katherine-johnson-medal-of-freedom.jpg)](https://youtu.be/rIWJFNAN4XI)
+:::
+::: {.column width="72%"}
+Presidential Medal of Freedom (2015)
+:::
+::::
+
+[]{.up20}
+
+:::: {.columns}
+::: {.column width="28%"}
+[![](bilder/katherine-johnson-euler-ucla.jpg)](https://youtu.be/gdxYsVniOYo)
+:::
+::: {.column width="72%"}
+Erklärvideo (UCLA, englisch)
+:::
+::::
