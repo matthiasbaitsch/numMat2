@@ -111,7 +111,7 @@ https://matthiasbaitsch.github.io/numMat2/lernpfad/aufgaben/c/05-stabtragwerke-p
 
 ## Anfangswertprobleme
 
-### 07 Lösung für eine unbekannte Funktion
+### 02 Lösung für eine unbekannte Funktion
 
 **Folien (PDF)**
 
@@ -125,7 +125,7 @@ https://matthiasbaitsch.github.io/numMat2/lernpfad/aufgaben/c/06-anfangswertprob
 
 https://matthiasbaitsch.github.io/numMat2/lernpfad/aufgaben/c/06-anfangswertprobleme-loesungsverfahren-aufgaben-loesung-5ed31594.html
 
-### 08 Lösung für mehrere unbekannte Funktionen
+### 03 Lösung für mehrere unbekannte Funktionen
 
 #### Videos
 
@@ -138,7 +138,7 @@ https://matthiasbaitsch.github.io/numMat2/lernpfad/aufgaben/c/06-anfangswertprob
 - Inkubation und Genesung (10:42): https://youtu.be/aSNlwRU8USA
 - Übertragung (14:20): https://youtu.be/aYwtCswozQk
 
-### 09 Genauigkeit und Startwerte
+### 04 Genauigkeit und Startwerte
 
 #### Videos
 
@@ -154,7 +154,7 @@ https://matthiasbaitsch.github.io/numMat2/lernpfad/aufgaben/c/06-anfangswertprob
 
 ## Wärmeleitung
 
-### 10 Grundlagen
+### 01 Grundlagen
 
 #### Videos
 
@@ -166,7 +166,7 @@ https://matthiasbaitsch.github.io/numMat2/lernpfad/aufgaben/c/06-anfangswertprob
 - Mathematische Modellbildung (15:59): https://youtu.be/ntd-mj1SXso
 - Finite Volume Method 1D (37:34): https://youtu.be/aKmgqcXdlro
 
-### 11 Stabilität
+### 02 Stabilität
 
 #### Videos
 

@@ -7,12 +7,12 @@ unter `bausteine/`, loi-moi setzt sie zum Book `lernpfad/skript` zusammen.
 
 | Altes Kapitel | Thema |
 |---|---|
-| `__s-01-modellbildung` | `01-modellierung` |
-| `__s-02-fachwerkstab` bis Abschnitt Stabendkräfte | `02-stabendkraefte` |
-| `__s-02-fachwerkstab` ab Abschnitt Kräftegleichgewicht | `04-berechnung` |
-| `__a-01-eine-unbekannte-funktion` | `06-einfuehrung` (Einleitung) und `07-loesung-eine-unbekannte` |
+| `__s-01-modellbildung` | `01-stabtragwerke/01-modellierung` |
+| `__s-02-fachwerkstab` bis Abschnitt Stabendkräfte | `01-stabtragwerke/02-stabendkraefte` |
+| `__s-02-fachwerkstab` ab Abschnitt Kräftegleichgewicht | `01-stabtragwerke/04-berechnung` |
+| `__a-01-eine-unbekannte-funktion` | `02-anfangswertprobleme/01-einfuehrung` (Einleitung) und `02-anfangswertprobleme/02-loesung-eine-unbekannte` |
 | `__a-02-dynamik-massepunkt` | `_geparkt/massepunkte` (geparkt) |
-| `__a-03-mehrere-unbekannte-funktionen` | `08-loesung-mehrere-unbekannte` |
+| `__a-03-mehrere-unbekannte-funktionen` | `02-anfangswertprobleme/03-loesung-mehrere-unbekannte` |
 
 ## Allgemeine Entscheidungen
 
