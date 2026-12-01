@@ -1,11 +1,12 @@
 project:
   type: default
   output-dir: ../../__output/lernpfad/veranstaltung
-  pre-render: _extensions/matthiasbaitsch/loimoi/pre-render.ts
   render:
     - c/**/*.qmd
 
-lang: de
+metadata-files:
+  - ../_common.yml
+
 engine: jupyter
 jupyter: python3
 
@@ -16,11 +17,5 @@ execute:
 
 fig-align: center
 fig-format: svg
-
-author:
-  - Matthias Baitsch
-
-bibliography: ../../bausteine/bibliographie.bib
-csl: ../../bausteine/style.csl
 
 # Format in the header of each slide set (Typst or Reveal.js)

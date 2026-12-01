@@ -1,14 +1,13 @@
 project:
   type: book
   output-dir: ../../__output/lernpfad/skript
-  pre-render: _extensions/matthiasbaitsch/loimoi/pre-render.ts
 
 # Die Kapitel (ein Kapitel je Baustein mit skript/skript.qmd, Teile aus _about.yml) schreibt loi-moi als pre-render
 # nach c/_chapters.yml, literatur.qmd hängt es ans Ende
 metadata-files:
+  - ../_common.yml
   - c/_chapters.yml
 
-lang: de
 engine: jupyter
 jupyter: python3
 
@@ -27,9 +26,6 @@ book:
   date: today
   chapters:
     - index.qmd
-
-bibliography: ../../bausteine/bibliographie.bib
-csl: ../../bausteine/style.csl
 
 # PDF mit Typst (tinh-notes-typst, Layout vorerst orange-book)
 format:

@@ -1,21 +1,15 @@
 project:
   type: default
   output-dir: ../../__output/lernpfad/aufgaben
-  pre-render: _extensions/matthiasbaitsch/loimoi/pre-render.ts
   render:
     - c/**/*.qmd
 
-lang: de
+metadata-files:
+  - ../_common.yml
 
 execute:
   daemon: 3600
   freeze: auto
-
-author:
-  - Matthias Baitsch
-
-bibliography: ../../bausteine/bibliographie.bib
-csl: ../../bausteine/style.csl
 
 format:
   tinh-assignments-html: default
