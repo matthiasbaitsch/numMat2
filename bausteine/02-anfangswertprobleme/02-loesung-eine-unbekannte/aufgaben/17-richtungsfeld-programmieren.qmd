@@ -1,3 +1,14 @@
+```{python}
+#| label: setup
+#| include: false
+%load_ext autoreload
+%autoreload 2
+
+import numpy as np
+import matplotlib.pyplot as plt
+from src.odesolve import *
+```
+
 ::: {#exr-richtungsfeld-programmieren}
 ## Richtungsfeld programmieren (freiwillig)
 
@@ -7,8 +18,20 @@ Erstellen Sie eine Funktion `plot_slope_field(F, xrange, yrange, delta)`, um das
 
 Testen Sie die Funktion mit der Differentialgleichung aus der Aufgabe zum Richtungsfeld im ersten Teil.
 
-::: {.tinh-solution}
-Der Code steht im Lösungs-Notebook. Für die Richtung der kurzen Strecken hilft die folgende Überlegung:
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+F = lambda x, y: (x - y) ** 2
+plot_slope_field(F, [0, 1], [0, 1], 0.1)
+plt.show()
+```
+
+Code für `plot_slope_field` im Anhang. Für die Richtung der kurzen Strecken hilft die folgende Überlegung:
 
 ![](bilder/loesungsverfahren-loesung-2.png){width="60%"}
 :::

@@ -7,7 +7,7 @@ $$
 $$
 Geben Sie die Funktion $F : \R^2 \to \R$ der Differentialgleichung an und skizzieren Sie das Richtungsfeld für $0 \leq x, y \leq 1$.
 
-::: {.tinh-solution}
+::: {.lm-solution}
 ![](bilder/loesungsverfahren-loesung-1.png){width="60%"}
 :::
 :::

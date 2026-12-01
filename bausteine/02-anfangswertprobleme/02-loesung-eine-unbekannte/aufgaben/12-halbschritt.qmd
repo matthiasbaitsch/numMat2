@@ -1,0 +1,37 @@
+```{python}
+#| label: setup
+#| include: false
+%load_ext autoreload
+%autoreload 2
+
+import numpy as np
+import matplotlib.pyplot as plt
+from src.odesolve import *
+```
+
+::: {#exr-halbschritt}
+## Halbschrittverfahren
+
+Schreiben Sie nach dem Vorbild von `euler` eine Funktion
+
+```{.python}
+halbschritt(F, I, h, y0)
+```
+
+für das Halbschrittverfahren, mit denselben Parametern und Rückgabewerten. Berechnen Sie damit einen Schritt für das Anfangswertproblem aus der Aufgabe "Ein Schritt mit drei Verfahren" und vergleichen Sie mit Ihrer Rechnung von Hand. Verschieben Sie die Funktion anschließend in die Datei `src/odesolve.py`.
+
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+x, y = halbschritt(F, [0, 0.2], 0.2, 1)
+print(y)
+```
+
+Code für `halbschritt` im Anhang.
+:::
+:::

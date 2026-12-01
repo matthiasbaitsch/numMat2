@@ -12,7 +12,7 @@ $$
   y(x) = 2e^{-x} + x - 1.
 $$
 
-::: {.tinh-solution}
+::: {.lm-solution}
 ![](bilder/loesungsverfahren-loesung-3.png){width="60%"}
 
 ![](bilder/loesungsverfahren-loesung-4.png){width="60%"}

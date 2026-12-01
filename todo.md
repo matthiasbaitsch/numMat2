@@ -9,7 +9,7 @@
   (https://youtu.be/MbV3t8TYWRU, 16:50) einbinden
 - [X]  Lernpfad-Skript: Skript-Book in `lernpfad/skript/c/` erzeugen, `make render-skript`
 - [X]  Skript-Book rendern (HTML und PDF mit Typst)
-- [ ]  Am Schluss, wenn ~~Skript~~, ~~Veranstaltung~~ und Aufgaben ab Anfangswertprobleme 02 auf loi-moi laufen: ~~`skripte/make-learning-path.jl` und `make prepare-render` entfernen~~, ~~`CLAUDE.md` (Notebooks, Auslieferung, Lernpfad-Skript) anpassen~~
+- [X]  Am Schluss, wenn ~~Skript~~, ~~Veranstaltung~~ und ~~Aufgaben ab Anfangswertprobleme 02~~ auf loi-moi laufen: ~~`skripte/make-learning-path.jl` und `make prepare-render` entfernen~~, ~~`CLAUDE.md` (Notebooks, Auslieferung, Lernpfad-Skript) anpassen~~
 - [X]  ~~`skripte/copy-templates.jl` ersetzen~~: Die Umgebung im Wurzelordner ist eingecheckt und die Vorlage, `make update-packages` kopiert sie in die Ordnerstruktur der Studierenden; `bausteine/_templates/`, `skripte/` und Julia im Workflow entfernt.
 - [ ]  Lösung überlegen, wenn Skript und Folien dieselben Bilder verwenden (bisher doppelt, z.B. in Anfangswertprobleme 01)
 

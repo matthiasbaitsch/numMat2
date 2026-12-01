@@ -1,0 +1,37 @@
+```{python}
+#| label: setup
+#| include: false
+%load_ext autoreload
+%autoreload 2
+
+import numpy as np
+import matplotlib.pyplot as plt
+from src.odesolve import *
+```
+
+::: {#exr-runge-kutta}
+## Runge-Kutta-Verfahren
+
+Schreiben Sie ebenso eine Funktion
+
+```{.python}
+rungekutta(F, I, h, y0)
+```
+
+für das Runge-Kutta-Verfahren vierter Ordnung. Berechnen Sie damit einen Schritt für das Anfangswertproblem aus der Aufgabe "Ein Schritt mit drei Verfahren" und vergleichen Sie mit Ihrer Rechnung von Hand. Verschieben Sie die Funktion anschließend in die Datei `src/odesolve.py`.
+
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+x, y = rungekutta(F, [0, 0.2], 0.2, 1)
+print(y)
+```
+
+Code für `rungekutta` im Anhang.
+:::
+:::

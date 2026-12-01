@@ -1,0 +1,60 @@
+```{python}
+#| label: setup
+#| include: false
+%load_ext autoreload
+%autoreload 2
+
+import numpy as np
+import matplotlib.pyplot as plt
+from src.odesolve import *
+```
+
+::: {#exr-vergleich}
+## Vergleich der Verfahren
+
+Lösen Sie mit allen drei Funktionen näherungsweise das Anfangswertproblem
+$$
+  y'(x) = \sin(2 \pi x) + y(x) \quad \text{mit} \quad y(0) = 0
+$$
+für $0 \leq x \leq 2$ und $h = 0.2$. Vergleichen Sie die Näherungen mit der exakten Lösung
+$$
+  y(x) = \frac{2 \pi  e^x-\sin (2 \pi  x)-2 \pi  \cos (2 \pi  x)}{1+4 \pi ^2}.
+$$
+Stellen Sie dazu die Näherungen und die exakte Lösung in einem Plot dar und bestimmen Sie jeweils den Fehler bei $x = 2$.
+
+```{python}
+F = lambda x, y: np.sin(2 * np.pi * x) + y
+I = [0, 2]
+h = 0.2
+y0 = 0
+
+
+def y_exact(x):
+    return (2 * np.pi * np.exp(x) - np.sin(2 * np.pi * x) - 2 * np.pi * np.cos(2 * np.pi * x)) / (1 + 4 * np.pi**2)
+```
+
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+xe = np.linspace(0, 2, 200)
+plt.plot(xe, y_exact(xe), color="black", label="exakt")
+
+for method in (euler, halbschritt, rungekutta):
+    x, y = method(F, I, h, y0)
+    plt.plot(x, y, "o-", label=method.__name__)
+    print(f"{method.__name__:12} Fehler bei x = 2: {abs(y[-1] - y_exact(x[-1])):.4f}")
+
+plt.legend()
+plt.show()
+```
+
+**Zum Vergleich**
+
+Am Ende des Intervalls ($x = 2$) beträgt der Fehler beim Euler-Verfahren etwa 0.41, beim Halbschrittverfahren 0.026 und beim Runge-Kutta-Verfahren 0.0008. Das Euler-Verfahren ist bei dieser Schrittweite unbrauchbar, das Runge-Kutta-Verfahren ist von der exakten Lösung im Plot kaum zu unterscheiden.
+:::
+:::
