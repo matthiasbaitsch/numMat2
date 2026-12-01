@@ -7,6 +7,26 @@
 
 # Schritt für Schritt: Numerische Lösungsverfahren
 
+## Grundidee der numerischen Lösung
+
+:::: {.columns}
+::: {.column width="50%"}
+![](bilder/numerische-loesung.svg)
+:::
+::: {.column width="50%"}
+Gegeben
+
+- Funktion $F$ der Differentialgleichung
+- Bereich $I = [x_0, x_\mathrm{e}]$
+- Schrittweite $h$
+- Anfangswert $y_0$
+
+Gesucht
+
+- Näherungen $y_i \approx y(x_i)$ an den Stellen $x_i = x_0 + i \cdot h$ für $i = 1, \dots, N$ mit $N = (x_\mathrm{e} - x_0) / h$
+:::
+::::
+
 ```{=typst}
 #notiz("notizen/02 - Lösung für eine unbekannte Funktion.pdf", 4)
 ```
