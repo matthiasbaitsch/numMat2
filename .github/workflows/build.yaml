@@ -25,18 +25,12 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
-      # Julia only for skripte/copy-templates.jl (no packages)
-      - name: Set up Julia
-        uses: julia-actions/setup-julia@v3
-
-      # Python environment for executed {python} cells: copy of the template in the root folder (not checked in)
+      # Python environment for executed {python} cells, from pyproject.toml and uv.lock in the root folder
       - name: Set up uv
         uses: astral-sh/setup-uv@v7
 
       - name: Python environment for executed cells
-        run: |
-          julia skripte/copy-templates.jl
-          uv sync --group render
+        run: uv sync --group render
 
       - name: Render and export PDF
         run: make render

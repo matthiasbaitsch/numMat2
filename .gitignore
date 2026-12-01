@@ -7,8 +7,6 @@ c
 *_files
 *.quarto_ipynb
 
-/pyproject.toml
-/uv.lock
 /_freeze/
 
 # Python environments and caches

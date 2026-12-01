@@ -1,7 +1,8 @@
 # Everything from scratch (clean first, so no stale output stays), then the link pages; render-* alone without cleaning
 render: clean render-aufgaben render-folien render-veranstaltung render-skript write-teacher-link-pages
 
-# Executed {python} cells run in the Python environment of the root folder (copy of the template, see copy-templates)
+# Executed {python} cells run in the Python environment of the root folder (also the template for the students' project
+# folders, see update-packages)
 QUARTO = uv run --group render quarto
 
 # Own project, loi-moi prepares c/ from bausteine/*/assignments as pre-render
@@ -64,17 +65,13 @@ update-extension:
 	quarto update matthiasbaitsch/quarto-loi-moi --no-prompt
 	quarto use brand matthiasbaitsch/hsbo-brand --force
 
-# Copy pyproject.toml, uv.lock and workspace file from bausteine/_templates to all project folders, including the
-# folder structure for the students (bausteine/veranstaltung/*/folien/zip/*/projekt-*), and pyproject.toml and uv.lock to
-# the root folder. Workspace name in bausteine from folder and block without number (aufgaben-grundlagen), in the
-# folder structure like the folder.
-copy-templates:
-	julia skripte/copy-templates.jl
-
-# At the start of the semester: update package versions in the template lock file and distribute
+# At the start of the semester: update package versions in the root folder and copy pyproject.toml and uv.lock into the
+# project folders of the students' folder structure
+STUDENT_FOLDERS = bausteine/veranstaltung/ordner-einrichten/folien/zip/numerische-mathematik
 update-packages:
-	cd bausteine/_templates && uv lock --upgrade
-	julia skripte/copy-templates.jl
+	uv lock --upgrade
+	cp pyproject.toml uv.lock $(STUDENT_FOLDERS)/projekt-aufgaben
+	cp pyproject.toml uv.lock $(STUDENT_FOLDERS)/projekt-folien
 
 clean:
 	rm -rf lernpfad/*/c

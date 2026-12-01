@@ -10,7 +10,7 @@
 - [X]  Lernpfad-Skript: Skript-Book in `lernpfad/skript/c/` erzeugen, `make render-skript`
 - [X]  Skript-Book rendern (HTML und PDF mit Typst)
 - [ ]  Am Schluss, wenn ~~Skript~~, ~~Veranstaltung~~ und Aufgaben ab 07 auf loi-moi laufen: ~~`skripte/make-learning-path.jl` und `make prepare-render` entfernen~~, ~~`CLAUDE.md` (Notebooks, Auslieferung, Lernpfad-Skript) anpassen~~
-- [ ]  `skripte/copy-templates.jl` ersetzen: Nach der Umstellung der Aufgaben 07 verteilt es nur noch die Vorlagen in die Ordnerstruktur der Studierenden (`bausteine/veranstaltung/ordner-einrichten/folien/zip/numerische-mathematik/projekt-*`) und die Umgebung in den Wurzelordner. Ordnerstruktur: loi-moi erweitern (`add` aus `/_templates/…` auch für `zip/`-Ordner, bisher nur bei der Aktion `archive`). Wurzelordner: Kopien einchecken oder `uv run --project bausteine/_templates` mit `UV_PROJECT_ENVIRONMENT` (`.venv` im Wurzelordner, weil `_setup.py` über `sys.prefix` gefunden wird; ungetestet). Danach Julia im Workflow entfernen.
+- [X]  ~~`skripte/copy-templates.jl` ersetzen~~: Die Umgebung im Wurzelordner ist eingecheckt und die Vorlage, `make update-packages` kopiert sie in die Ordnerstruktur der Studierenden; `bausteine/_templates/`, `skripte/` und Julia im Workflow entfernt.
 - [ ]  Lösung überlegen, wenn Skript und Folien dieselben Bilder verwenden (bisher doppelt, z.B. in 06)
 
 ## Themen
