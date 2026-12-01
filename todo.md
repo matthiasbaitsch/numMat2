@@ -67,9 +67,7 @@ Je Thema: Skript · Folien · Aufgaben (mit Python-Musterlösung)
 - [ ]  Skripttexte für Anfangswertprobleme 04 und Wärmeleitung 01–02 schreiben (bisher nur Notizen)
 - [ ]  Skript Anfangswertprobleme 03: Abschnitt Anwendungen schreiben (SEIR-Modell, Massepunktsysteme wie Zweimassenschwinger und
   Doppelpendel als System erster Ordnung), Material: Videos A 4, 1.0 Blatt 8
-- [ ]  Neue Notizen für Anfangswertprobleme 02 (Lösung für eine unbekannte Funktion) und Massepunkte (geparkt): die Folien nutzen vorerst blasse Bleistiftseiten
-  aus `../../numMat/99-vor-corona/03-notizen/` (`02-awps.pdf` Seiten 1–6, `03-dynamik-massepunkte.pdf` Seiten 1, 2,
-  12, 13; Hochformat, schlecht lesbar)
+- [X]  Neue Notizen für Anfangswertprobleme 02 (Lösung für eine unbekannte Funktion): `02 - Lösung für eine unbekannte Funktion.pdf`
 - [ ]  Videos für Anfangswertprobleme 02 (Lösung für eine unbekannte Funktion) aufnehmen (fehlen in der Playlist)
 - [ ]  Videos mit Matlab (A 4.2.3, A 4.2.5, A 5.2.2, A 5.2.4) durch Python-Fassungen ersetzen
 - [ ]  Zusatzthemen aus der Playlist einordnen: „NM Z 01 FVM 2D“ (https://youtu.be/ter-OxxZZqU, 4:36),

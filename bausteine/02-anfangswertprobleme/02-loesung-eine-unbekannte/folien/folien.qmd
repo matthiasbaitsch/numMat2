@@ -1,15 +1,12 @@
 # Eine Funktion gesucht: Anfangswertprobleme
 
 ```{=typst}
-#notiz("notizen/NM A 1 Anfangswertprobleme.pdf", 1)
-#notiz("notizen/NM A 1 Anfangswertprobleme.pdf", 2)
-#notiz("notizen/NM A 1 Anfangswertprobleme.pdf", 3)
+#notiz("notizen/02 - Lösung für eine unbekannte Funktion.pdf", 2)
+#notiz("notizen/02 - Lösung für eine unbekannte Funktion.pdf", 3)
 ```
 
 # Schritt für Schritt: Numerische Lösungsverfahren
 
 ```{=typst}
-#notiz("notizen/NM A 1 Anfangswertprobleme.pdf", 4)
-#notiz("notizen/NM A 1 Anfangswertprobleme.pdf", 5)
-#notiz("notizen/NM A 1 Anfangswertprobleme.pdf", 6)
+#notiz("notizen/02 - Lösung für eine unbekannte Funktion.pdf", 4)
 ```
