@@ -20,25 +20,39 @@ In diesem Kapitel beginnen wir mit dem einfachsten Fall von Anfangswertproblemen
 
 ## Anfangswertprobleme erster Ordnung
 
-### Exkurs: Funktion und Funktionswert
+### Exkurs: Schreibweise für Funktion und Funktionswert
 
-Bevor wir Differentialgleichungen allgemein aufschreiben, lohnt sich ein Blick auf die Schreibweise von Funktionen. Sie wird in der Mathematik und im Ingenieurwesen unterschiedlich verwendet.
+Bevor wir Differentialgleichungen allgemein aufschreiben, lohnt sich ein Blick auf die Schreibweise von Funktionen. Sie wird in der Mathematik und im Ingenieurwesen unterschiedlich verwendet. Etwas vereinfachend kann man folgendes sagen.
 
-In der Mathematik bezeichnet $f$ die Funktion selbst, also die Vorschrift, die jeder Zahl $x$ eine Zahl zuordnet, zum Beispiel $f : \R \to \R$ mit $f(x) = x^2$. Demgegenüber ist $f(x)$ der Funktionswert an der Stelle $x$ und damit eine Zahl, zum Beispiel $f(3) = 9$. Genauso ist die Ableitung $f'$ eine Funktion und $f'(3) = 6$ eine Zahl.
+- In den Ingenieurwissenschaften schreibt man $w(x)$ für die Durchbiegung eines Balkens oder $\theta(t)$ für eine Temperatur und meint damit die Funktion. Das Argument zeigt an, wovon die Größe abhängt, also etwa von der Stelle $x$ oder von der Zeit $t$.
 
-Im Ingenieurwesen schreibt man dagegen $w(x)$ für die Durchbiegung eines Balkens oder $\theta(t)$ für eine Temperatur und meint damit die Funktion. Das Argument zeigt an, wovon die Größe abhängt, also etwa von der Stelle $x$ oder von der Zeit $t$. Ein einzelnes $w$ ohne Argument schreibt man kaum, es sähe aus wie eine Konstante. Diese Schreibweise ist praktisch, und wir haben sie in @sec-einfuehrung auch verwendet.
+- In der Mathematik bezeichnet $f$ die Funktion selbst, also die Vorschrift, die jeder Zahl $x$ eine Zahl $f(x)$ zuordnet, zum Beispiel $f : \R \to \R$ mit $f(x) = x^2$. Mit $f(x)$ ist hingegen der Funktionswert von $f$ an der Stelle $x$ gemeint. Das ist eine Zahl, zum Beispiel $f(3) = 9$. Genauso ist die Ableitung $f'$ eine Funktion und $f'(3) = 6$ eine Zahl.
 
-Bei Differentialgleichungen kommt es aber auf den Unterschied an, wie wir gleich sehen werden.
+Für Differentialgleichungen ist die in der Mathematik verbreitete Schreibweise praktischer.
 
 ### Zustand und Änderung
 
-Eine Differentialgleichung erster Ordnung verknüpft den Zustand eines Systems mit seiner Änderung. Beim Gebäude aus @sec-einfuehrung ist der Zustand die Raumtemperatur $\theta(t)$, und ihre Änderung $\theta'(t)$ ist umso größer, je weiter die Raumtemperatur von der Außentemperatur entfernt ist. Beim Regenrückhaltebecken ist der Zustand die Füllhöhe $h(t)$. Ihre Änderung $h'(t)$ hängt über den Abfluss von der Füllhöhe selbst und über den Zufluss vom Zeitpunkt ab.
+Für Differentialgleichungen ist es ungemein praktisch, eine Funktion $F: \R^2 \to \R$ einzuführen, mit der siche die Differentialgleichung auf einheitliche Art und Weise erfassen lässt. Wir rufen uns dazu nochmal zwei Beispiele aus @sec-dgl-einführung in Erinnerung.
 
-Allgemein beschreibt diesen Zusammenhang eine Funktion $F$, die jeder Stelle $x$ und jedem Zustand $y$ die zugehörige Änderung $F(x, y)$ zuordnet. Bei zeitabhängigen Vorgängen ist $x$ die Zeit. Die Differentialgleichung lautet dann
+::: {#exm-funktion-der-dgl}
+Beim Gebäude aus @sec-einfuehrung  mit der Differentialgleichung
+$$
+  \theta'(t) = -\frac{1}{\tau} \, \bigl(\theta(t) - \theta_\mathrm{U}\bigr)
+$$
+ist die Änderung der Temperatur $\theta'(t)$ umso größer, je mehr sich die Raumtemperatur $\theta(t)$ von der Außentemperatur unterscheidet. Beim Regenrückhaltebecken mit
+$$
+  h'(t) = \frac{1}{A}\left(Q_\mathrm{zu}(t) - \beta \sqrt{h(t)}\right)
+$$
+wir der Abfluss $h'(t)$ von der Füllhöhe $h(t)$ bestimmt, je voller das Becken, umso mehr fließt ab.
+
+Dabei steht jeweils links die Änderung des Systems und rechts ein Term, der vom Zustand des Systems abhängt. Im Zustand kann dabei der Wert des Funktionsparameters $t$ sowie der Wert der gesuchten Funktion ($\theta(t)$ oder $h(t)$) zum Zeitpunkt $t$ vorkommen. Wie die Ableitung vom Zustand abhängt erfasst die Funktion $F$.
+:::
+
+Allgemein beschreiben wir den Zusammenhang zwischen Zustand und Ableitung durch eine Funktion $F$, die jeder Stelle $x$ und jedem Zustand $y$ die zugehörige Änderung $F(x, y)$ zuordnet. Die Differentialgleichung lautet dann
 $$
   y'(x) = F(x, y(x))
 $$
-und besagt: Befindet sich das System an der Stelle $x$ im Zustand $y(x)$, dann ändert sich der Zustand dort mit der Rate $F(x, y(x))$.
+und besagt: Befindet sich das System an der Stelle $x$ im Zustand $y(x)$, dann ändert sich der Zustand dort mit der Rate $F(x, y(x))$. Bei zeitabhängigen Vorgängen schreiben wir $t$ anstatt $x$.
 
 Die Gleichung ist im Sinne der Mathematik zu lesen. Für eine feste Stelle $x$ ist $y(x)$ der Funktionswert der Lösung, also eine Zahl. In die Funktion $F$ werden zwei Zahlen eingesetzt, nämlich $x$ und $y(x)$, und das Ergebnis ist wieder eine Zahl. Sie muss gleich der Zahl $y'(x)$ sein, der Steigung der Lösung an dieser Stelle. Weil das für jede Stelle $x$ gelten soll, legt die Differentialgleichung trotzdem die ganze Funktion $y$ fest.
 
@@ -47,9 +61,9 @@ Die Gleichung ist im Sinne der Mathematik zu lesen. Für eine feste Stelle $x$ i
 
 In einem [Anfangswertproblem]{.neuerbegriff} ist eine Funktion gesucht, die eine Differentialgleichung erfüllt und gleichzeitig an einer vorgegebenen Stelle einen bestimmten Funktionswert annimmt. Mathematisch formuliert lautet das Problem: Gesucht ist eine Funktion $y : \R \to \R$ mit
 $$
-  y'(x) = F(x, y(x)) \quad\text{und}\quad y(x_0) = y_0.
+  y'(x) = F(x, y(x)) \quad\text{und}\quad y(x_0) = y_0
 $$
-Dabei definiert die Funktion $F : \R^2 \to \R$ die Differentialgleichung und $y_0$ ist der vorgegebene Funktionswert zur Stelle $x_0$.
+wobei $F : \R^2 \to \R$ die Differentialgleichung definiert und $y_0$ ist der vorgegebene Funktionswert zur Stelle $x_0$ ist.
 :::
 
 ::: {#exm-anfangswertproblem}
