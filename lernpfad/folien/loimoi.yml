@@ -1,3 +1,2 @@
-file-name: "${nn-name}"
-product-naming: titles
+name: "${title-slug}"
 link-format: pdf
