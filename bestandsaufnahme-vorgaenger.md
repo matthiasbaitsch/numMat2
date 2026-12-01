@@ -56,7 +56,7 @@ LaTeX, `uebungsblatt-01` bis `-09` mit `01-musterloesung/`:
 
 - `aufgaben/NN-thema/NN-thema.qmd`: 02 Visualisierung Tragwerke, 03 Berechnung, 04 Darstellung Berechnungsergebnisse, 05 Anfangswertprobleme, 06 Systeme von DGLn (Genauigkeit mit Zykloide, Stabilität mit Van der Pol, Startwerte mit Lorenz), 07 Wärmeleitung transient (Kontrollvolumen, Stabilität, implizites Euler freiwillig); `01-stabendkraefte` leer
 - `01-uebungsaufgaben/musterloesungen/`: `fachwerk-python` und `fachwerk-julia` (`structures.*`, `truss.*`, Notebooks Blatt 1–3), `anfangswertprobleme-python` und `-julia` (`odesolve.*`, Notebooks Genauigkeit, Stabilität, Startwerte, instationäre Wärmeleitung)
-- `folien/paket-0.qmd`: Anfang einer Einführung (Revealjs, Julia), übernommen nach `lernpfad/veranstaltung/einfuehrung`
+- `folien/paket-0.qmd`: Anfang einer Einführung (Revealjs, Julia), übernommen nach `bausteine/veranstaltung/einfuehrung`
 - `work/`: Python-Umgebung mit uv (Vorlage für `bausteine/00-templates`), `truss.py`, Notebooks zu Blatt 1 und 2
 - `studienarbeiten/`: Hochhaus (Erdbeben, El Centro), Akustik 2D
 - `wise-2026-27.md`: Notizen zu den Terminen im Wintersemester 2026/27
