@@ -22,3 +22,23 @@ crossref:
 
 project:
   output-dir: __output
+
+# Für den Preview direkt in bausteine/, z.B. quarto preview bausteine/NN-teil/NN-thema/folien/folien.qmd
+# (andere Formate mit --to tinh-notes-html bzw. --to tinh-assignments-html)
+# Folien wie in lernpfad/folien/_quarto.yml, include-in-header in beiden Dateien gleich halten:
+# Seiten der handschriftlichen Notizen als Folien ohne Rand: #notiz("notizen/x.pdf", 3)
+# Bilder als Folien ohne Rand: #vollbild("bilder/x.jpg")
+# Mehr Abstand zwischen den Zeilen mehrzeiliger Formeln (\\[8pt] geht bei Pandoc nach Typst verloren)
+format:
+  tinh-slides-typst:
+    include-in-header:
+      text: |
+        #let notiz(file, page) = slide(config: config-page(margin: 0pt, header: none, footer: none))[
+          #align(center + horizon, image(file, page: page, height: 100%))
+        ]
+        #show math.equation.where(block: true): set par(leading: 1em)
+        #let vollbild(file) = slide(config: config-page(margin: 0pt, header: none, footer: none, fill: black))[
+          #align(center + horizon, image(file, width: 100%, height: 100%, fit: "contain"))
+        ]
+  tinh-notes-html: default
+  tinh-assignments-html: default
