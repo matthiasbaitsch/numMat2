@@ -1,4 +1,5 @@
-render: render-aufgaben render-folien render-veranstaltung render-skript write-teacher-link-pages
+# Everything from scratch (clean first, so no stale output stays), then the link pages; render-* alone without cleaning
+render: clean render-aufgaben render-folien render-veranstaltung render-skript write-teacher-link-pages
 
 # Executed {python} cells run in the Python environment of the root folder (copy of the template, see copy-templates)
 QUARTO = uv run --group render quarto
@@ -33,12 +34,24 @@ check-links:
 # ~/.config/moodle/token (not in the repo), sent by POST. jq unescapes the JSON, links to Moodle itself are skipped
 MOODLE = https://moodle.hs-bochum.de/webservice/rest/server.php
 MOODLE_COURSE = 11680
+MOODLE_CONTENTS = curl -s "$(MOODLE)?moodlewsrestformat=json&wsfunction=core_course_get_contents&courseid=$(MOODLE_COURSE)" \
+	--data-urlencode "wstoken=$$(tr -d '[:space:]' < ~/.config/moodle/token)"
+
+# Each broken link with section, activity and the link to edit the activity, then the summary
+MOODLE_REPORT = (.error_map[][] | . as $$error \
+	| "\(.status.code // .status.text) \(.url)", ($$contents[0][] | .name as $$section | .modules[] \
+	| select(any(.. | strings; contains($$error.url))) \
+	| "  \($$section) → \(.name)\n  https://moodle.hs-bochum.de/course/modedit.php?update=\(.id)\n")), \
+	"\(.errors) broken of \(.unique) links"
 
 check-moodle-links:
-	curl -s "$(MOODLE)?moodlewsrestformat=json&wsfunction=core_course_get_contents&courseid=$(MOODLE_COURSE)" \
-		--data-urlencode "wstoken=$$(tr -d '[:space:]' < ~/.config/moodle/token)" \
-		| jq -r '.. | strings' \
-		| lychee --no-progress --exclude 'moodle\.hs-bochum\.de' -
+	@contents=$$(mktemp); result=$$(mktemp); \
+	$(MOODLE_CONTENTS) > $$contents; \
+	jq -r '.. | strings' $$contents | lychee --no-progress --format json --exclude 'moodle\.hs-bochum\.de' - > $$result; \
+	status=$$?; \
+	jq -r --slurpfile contents $$contents '$(MOODLE_REPORT)' $$result; \
+	rm $$contents $$result; \
+	exit $$status
 
 # Update extensions tinh and loi-moi (_extensions/) and brand of Hochschule Bochum (_brand/)
 update-extension:
