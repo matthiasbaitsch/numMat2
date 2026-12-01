@@ -1,0 +1,101 @@
+```{python}
+#| label: setup
+#| include: false
+%load_ext autoreload
+%autoreload 2
+
+import numpy as np
+import matplotlib.pyplot as plt
+from src.odesolve import *
+```
+
+::: {#exr-rueckhaltebecken}
+## Regenrückhaltebecken
+
+Das Regenwasser eines Neubaugebiets mit $\SI{2}{\mathrm{ha}}$ versiegelter Fläche wird in ein Regenrückhaltebecken mit der Grundfläche $A = \SI{250}{\metre\squared}$ und der nutzbaren Höhe $\SI{2}{\metre}$ geleitet. Von dem Regen, der auf die Fläche fällt, gelangen 90 % ins Becken (Abflussbeiwert 0.9). Wie viel Regen fällt, gibt die Regenspende $r$ in $\si{\mathrm{l}/(\mathrm{s} \cdot \mathrm{ha})}$ an. Die Drossel am Auslass ist so eingestellt, dass bei vollem Becken $\SI{20}{\mathrm{l}\per\second}$ abfließen, das sind $\SI{10}{\mathrm{l}/(\mathrm{s} \cdot \mathrm{ha})}$.
+
+Die Füllhöhe $h(t)$ des zu Beginn leeren Beckens erfüllt das Anfangswertproblem
+$$
+  h'(t) = \frac{1}{A}\left(Q_\mathrm{zu}(t) - \beta \sqrt{h(t)}\right)
+  \quad\text{mit}\quad
+  h(0) = 0
+$$
+aus dem Skript. Wir rechnen in Metern und Sekunden.
+
+```{python}
+A_E = 20000
+psi = 0.9
+A = 250
+h_voll = 2
+Q_voll = 0.02
+```
+
+### Starkregen von 15 Minuten
+
+Ein Starkregen mit der Regenspende $r = \SI{200}{\mathrm{l}/(\mathrm{s} \cdot \mathrm{ha})}$ dauert 15 Minuten. Bestimmen Sie den Zufluss $Q_\mathrm{zu}$ und den Beiwert $\beta$. Lösen Sie das Anfangswertproblem mit dem Runge-Kutta-Verfahren für die ersten 24 Stunden mit der Schrittweite $\SI{10}{\second}$. Stellen Sie die Füllhöhe sowie Zu- und Abfluss über der Zeit dar. Wie hoch steigt das Wasser im Becken, und wie groß ist der größte Abfluss?
+
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+beta = Q_voll / np.sqrt(h_voll)
+
+
+def fuellhoehe(r, dauer):
+    Q_0 = r / 1000 / 10000 * A_E * psi
+    Q_zu = lambda t: Q_0 if t <= dauer * 60 else 0
+    F = lambda t, h: (Q_zu(t) - beta * np.sqrt(max(h, 0))) / A
+    t, h = rungekutta(F, [0, 24 * 3600], 10, 0)
+    return t, h, np.array([Q_zu(ti) for ti in t])
+
+
+t, h, Q_zu = fuellhoehe(200, 15)
+Q_ab = beta * np.sqrt(np.maximum(h, 0))
+print(f"beta = {beta:.4f}, Q_zu = {1000 * Q_zu.max():.0f} l/s")
+print(f"größte Füllhöhe {h.max():.2f} m, größter Abfluss {1000 * Q_ab.max():.1f} l/s")
+
+fig, (ax1, ax2) = plt.subplots(2, 1, sharex=True)
+ax1.plot(t / 3600, h)
+ax1.set_ylabel("$h$ in m")
+ax2.plot(t / 3600, 1000 * Q_zu, label="Zufluss")
+ax2.plot(t / 3600, 1000 * Q_ab, label="Abfluss")
+ax2.set_xlabel("$t$ in h")
+ax2.set_ylabel("$Q$ in l/s")
+ax2.legend()
+plt.show()
+```
+
+Mit $\beta = \SI{0.0141}{\metre^{5/2}\per\second}$ und $Q_\mathrm{zu} = \SI{360}{\mathrm{l}\per\second}$ steigt das Wasser bis auf $\SI{1.26}{\metre}$. Der Abfluss erreicht höchstens $\SI{16}{\mathrm{l}\per\second}$, das Becken kappt die Abflussspitze also fast vollständig. Anschließend entleert es sich in etwa elf Stunden.
+:::
+
+### Maßgebende Regendauer
+
+Längere Regen haben eine kleinere Regenspende. Für die Dauer von 60, 120 und 240 Minuten sind typische Werte $r = 80$, 46 und $\SI{28}{\mathrm{l}/(\mathrm{s} \cdot \mathrm{ha})}$. Bestimmen Sie für diese Regen und für den Starkregen von 15 Minuten die größte Füllhöhe. Läuft das Becken über? Welcher Regen ist für die Bemessung des Beckens maßgebend?
+
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+for r, dauer in ((200, 15), (80, 60), (46, 120), (28, 240)):
+    t, h, Q_zu = fuellhoehe(r, dauer)
+    print(f"{dauer:3} min, {r:3} l/(s ha): Regenmenge {r / 1000 / 10000 * A_E * psi * dauer * 60:3.0f} m³, größte Füllhöhe {h.max():.2f} m")
+```
+
+Je länger der Regen, desto höher steigt das Wasser, obwohl die Regenspende kleiner ist: Es fällt insgesamt mehr Wasser, und die Drossel lässt nur wenig davon abfließen. Beim Regen von 240 Minuten läuft das Becken über. Für die Bemessung eines Rückhaltebeckens muss man deshalb Regen verschiedener Dauer untersuchen, maßgebend ist hier der lange, schwache Regen.
+:::
+
+::: {.callout-tip title="Tipps für Python"}
+- Umrechnung: $\SI{1}{\mathrm{l}} = \SI{0.001}{\metre\cubed}$ und $\SI{1}{\mathrm{ha}} = \SI{10000}{\metre\squared}$.
+- Den Zufluss programmieren Sie als Funktion von $t$ mit `if`.
+- Wenn sich das Becken leert, kann $h$ durch Rundungsfehler leicht negativ werden, und die Wurzel ist nicht definiert. Verwenden Sie deshalb `np.sqrt(max(h, 0))`.
+- Verwechseln Sie die Füllhöhe $h$ nicht mit der Schrittweite, dem dritten Parameter von `rungekutta`.
+:::
+:::

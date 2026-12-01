@@ -1,0 +1,64 @@
+```{python}
+#| label: setup
+#| include: false
+%load_ext autoreload
+%autoreload 2
+
+import numpy as np
+import matplotlib.pyplot as plt
+from src.odesolve import *
+```
+
+::: {#exr-auskuehlen-gebaeude}
+## Auskühlen eines Einfamilienhauses
+
+Wir rechnen das Auskühlen des Altbaus und des Neubaus aus der Aufgabe "Auskühlen eines Einfamilienhauses" im Aufgabenblatt zur Einführung numerisch nach. Die Raumtemperatur $\theta(t)$ erfüllt das Anfangswertproblem
+$$
+  \theta'(t) = -\frac{1}{\tau} \, \bigl(\theta(t) - \theta_\mathrm{U}\bigr)
+  \quad\text{mit}\quad
+  \theta(0) = \theta_0
+$$
+mit $\theta_0 = \SI{20}{\degreeCelsius}$, $\theta_\mathrm{U} = \SI{-5}{\degreeCelsius}$ und den Zeitkonstanten $\tau = \SI{23.0}{\hour}$ für den Altbau und $\tau = \SI{145.8}{\hour}$ für den Neubau. Die Zeit $t$ rechnen wir in Stunden.
+
+```{python}
+theta_0 = 20
+theta_U = -5
+tau_alt = 23.0
+tau_neu = 145.8
+```
+
+Lösen Sie das Anfangswertproblem für beide Häuser mit dem Runge-Kutta-Verfahren für $0 \leq t \leq \SI{72}{\hour}$ und die Schrittweite $\SI{0.1}{\hour}$. Stellen Sie die Näherungen zusammen mit der exakten Lösung
+$$
+  \theta(t) = \theta_\mathrm{U} + (\theta_0 - \theta_\mathrm{U}) \, e^{-t/\tau}
+$$
+in einem Plot dar. Bestimmen Sie aus den Näherungen, nach welcher Zeit die Raumtemperatur auf $\SI{15}{\degreeCelsius}$ gesunken ist, und vergleichen Sie mit Ihren Ergebnissen aus dem Aufgabenblatt zur Einführung.
+
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+for name, tau in (("Altbau", tau_alt), ("Neubau", tau_neu)):
+    F = lambda t, theta: -(theta - theta_U) / tau
+    t, theta = rungekutta(F, [0, 72], 0.1, theta_0)
+    plt.plot(t, theta, label=name)
+    plt.plot(t, theta_U + (theta_0 - theta_U) * np.exp(-t / tau), "k--")
+    print(f"{name}: 15 °C nach {t[np.argmax(theta < 15)]:.1f} h")
+
+plt.xlabel("$t$ in h")
+plt.ylabel(r"$\theta$ in °C")
+plt.legend()
+plt.show()
+```
+
+Die Näherungen sind von der exakten Lösung (gestrichelt) nicht zu unterscheiden. Die Zeiten stimmen bis auf die Schrittweite mit der Rechnung von Hand überein ($\SI{5.1}{\hour}$ und $\SI{32.5}{\hour}$).
+:::
+
+::: {.callout-tip title="Tipps für Python"}
+- Die Zeitkonstante verwenden Sie direkt in der Funktion, zum Beispiel `F = lambda t, theta: -(theta - theta_U) / tau_alt`.
+- `theta < 15` liefert ein Array mit den Werten `True` und `False`, `np.argmax(theta < 15)` den Index des ersten Werts `True`.
+:::
+:::
