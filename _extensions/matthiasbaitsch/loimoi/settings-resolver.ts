@@ -3,8 +3,8 @@ import { basename, join } from "jsr:@std/path@1";
 import { Configuration } from "./configuration.ts";
 import { Conventions } from "./conventions.ts";
 import { Recipe } from "./recipe.ts";
-import { CollectionSettings, CourseSettings, ProductSettings } from "./settings.ts";
-import { ancestors, configFile, readYaml, Yaml } from "./utilities.ts";
+import { CollectionSettings, CourseSettings, ItemSettings } from "./settings.ts";
+import { ancestors, builtInConfigFile, configFile, readYaml, Yaml } from "./utilities.ts";
 
 export class SettingsResolver {
   readonly learningMaterialFolder: string;
@@ -29,30 +29,34 @@ export class SettingsResolver {
   collectionSettings(folder: string): CollectionSettings {
     const name = basename(folder);
     const configuration = Configuration.read(folder);
-    const productSettings = SettingsResolver.productSettings(configuration.productConfigurations());
-    const compartmentName = configuration.getString("compartment", Conventions.compartmentName(name));
+    const itemSettings = SettingsResolver.itemSettings(configuration.itemConfigurations());
+    const eachItem = configuration.eachItem();
+    const subfolderName = configuration.getString("subfolder", Conventions.subfolderName(name));
     const recipe = Recipe.read(configuration.getString("recipe"), folder, configuration.getRecord("parameters"));
     const quarto = quartoConfig(folder);
     const project = (quarto.project ?? {}) as Yaml;
+    const book = (quarto.book ?? {}) as Yaml;
     const outputPath = (project["output-dir"] ?? ".") as string;
     const lang = configuration.getString("lang", (quarto.lang as string | undefined) ?? Conventions.lang(name) ?? "en");
     const course = this.courseSettings();
 
     return {
-      baseNamePattern: configuration.getString("base-name"),
+      baseNamePattern: eachItem.getString("base-name"),
       book: project.type === "book",
-      compartmentName,
+      bookTitle: (book.title as string | undefined) ?? name,
       firstNumber: configuration.getNumber("first-number"),
-      folderNamePattern: configuration.getString("folder-name"),
+      folderNamePattern: eachItem.getString("folder-name"),
+      fullTitlePattern: eachItem.getOptionalString("full-title"),
+      items: itemSettings,
       linkFormat: configuration.getString("link-format"),
-      namePattern: configuration.getString("name"),
+      namePattern: eachItem.getString("name"),
       outputFolder: join(folder, outputPath),
-      products: productSettings,
       recipe,
       shelfFolder: join(folder, course.shelfName),
       site: course.site,
       sourceMaterialFolder: course.sourceMaterialFolder,
-      words: readYaml(configFile(`words/${lang}.yml`, folder)) as Record<string, string>,
+      subfolderName,
+      words: words(lang, folder),
     };
   }
 
@@ -66,9 +70,9 @@ export class SettingsResolver {
     return folder;
   }
 
-  // The settings of each product, undefined without products
-  private static productSettings(configurations: Configuration[] | undefined): ProductSettings[] | undefined {
-    return configurations?.map((configuration) => new ProductSettings(configuration));
+  // The settings of each item, undefined without items
+  private static itemSettings(configurations: Configuration[] | undefined): ItemSettings[] | undefined {
+    return configurations?.map((configuration) => new ItemSettings(configuration));
   }
 }
 
@@ -82,6 +86,12 @@ export function resolve(names: string[], folder: string): string {
     throw new Error(`Expected one of ${names.join(", ")} upward from ${folder}, found ${matches.length}`);
   }
   return matches[0];
+}
+
+// The built-in words in `lang`, own ones override them one by one
+function words(lang: string, folder: string): Record<string, string> {
+  const path = `words/${lang}.yml`;
+  return { ...readYaml(builtInConfigFile(path)), ...readYaml(configFile(path, folder)) } as Record<string, string>;
 }
 
 // The Quarto configuration of the project in `folder` as Quarto resolves it (with `metadata-files`)

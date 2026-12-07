@@ -1,3 +1,4 @@
 recipe: slides
-name: "${title-slug}"
+each-item:
+  name: "${title-slug}"
 link-format: pdf

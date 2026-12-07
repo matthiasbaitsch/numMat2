@@ -1,3 +1,4 @@
 recipe: exercises-with-notebook
 first-number: 2
-name: "${title-slug}"
+each-item:
+  name: "${title-slug}"
