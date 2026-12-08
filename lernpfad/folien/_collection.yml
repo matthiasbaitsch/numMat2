@@ -1,4 +1,5 @@
 recipe: slides
+copy-folders: [bilder, notizen] # bilder: Typst's #vollbild
 each-item:
   name: "${title-slug}"
 link-format: pdf
