@@ -1,0 +1,103 @@
+```{python}
+#| label: setup
+#| include: false
+%load_ext autoreload
+%autoreload 2
+
+import numpy as np
+import matplotlib.pyplot as plt
+from src.odesolve import *
+```
+
+::: {#exr-loeser-fuer-systeme}
+## Löser für Systeme
+
+Erweitern Sie Ihre Funktionen `euler`, `halbschritt` und `rungekutta` in der Datei `src/odesolve.py` so, dass sie auch Anfangswertprobleme mit $n$ unbekannten Funktionen lösen. Der Anfangswert `y0` ist dann ein Vektor mit $n$ Einträgen, und die Funktionen geben statt des Arrays `y` eine Matrix mit $N + 1$ Zeilen und $n$ Spalten zurück: Jede Zeile enthält die Näherung an einer Stelle, jede Spalte die Näherungen für eine unbekannte Funktion. Für Anfangswertprobleme mit einer unbekannten Funktion sollen die Funktionen weiterhin funktionieren.
+
+### Partikel in einer Strömung
+
+Testen Sie die Funktion `euler` mit dem Partikel in der Strömung aus dem Skript, die Funktion `v` des Strömungsfelds ist vorgegeben. Berechnen Sie zwei Schritte mit $\Delta t = \SI{2}{\second}$ und vergleichen Sie mit den Positionen $\mathbf{x}_1$ und $\mathbf{x}_2$ aus dem Skript.
+
+```{python}
+def v(t, x):
+    s = (50 - x[1] ** 2) / 50
+    return np.array([s * (2 + np.sin(x[0])), s * np.cos(np.pi / 10 * t) * np.sin(x[0])])
+```
+
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+t, x = euler(v, [0, 4], 2, [0, 0])
+print(x)
+```
+
+Die Positionen $\mathbf{x}_1 = (4, 0)\mtran$ und $\mathbf{x}_2 = (6.4864, -1.2245)\mtran$ stimmen mit dem Skript überein.
+:::
+
+### Räuber-Beute-Modell
+
+Testen Sie `euler` und `halbschritt` mit dem Räuber-Beute-Modell und vergleichen Sie mit Ihrer Rechnung von Hand aus der Aufgabe "Ein Schritt für ein System". Prüfen Sie außerdem, dass `rungekutta` für einen Schritt mit $h = 0.5$ ungefähr 46.576 Tausend Hasen und 19.177 Tausend Füchse liefert.
+
+```{python}
+a = 0.5
+b = 0.01
+c = 0.3
+d = 0.005
+
+
+def F(t, y):
+    return np.array([a * y[0] - b * y[0] * y[1], -c * y[1] + d * y[0] * y[1]])
+```
+
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+for method in (euler, halbschritt, rungekutta):
+    t, y = method(F, [0, 0.5], 0.5, [40, 20])
+    print(f"{method.__name__:12}", y[1])
+```
+:::
+
+### Eine unbekannte Funktion
+
+Prüfen Sie, dass Ihre Funktionen für das Anfangswertproblem
+$$
+  y'(x) = x - y(x) \quad \text{mit} \quad y(0) = 1
+$$
+aus dem vorigen Aufgabenblatt dieselben Näherungen liefern wie vorher, zum Beispiel für $0 \leq x \leq 2$ und $h = 0.2$ mit dem Euler-Verfahren.
+
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+def F1(x, y):
+    return x - y
+
+
+x, y = euler(F1, [0, 2], 0.2, 1)
+print(y)
+```
+
+Code für `euler`, `halbschritt` und `rungekutta` im Anhang. Gegenüber dem vorigen Aufgabenblatt ändert sich nur, wie das Feld für die Näherungen angelegt wird (Funktion `grid`).
+:::
+
+::: {.callout-tip title="Tipps für Python"}
+- Eine Matrix mit $N + 1$ Zeilen und so vielen Spalten, wie `y0` Einträge hat, legen Sie mit `np.zeros((N + 1, len(y0)))` an. Damit es auch für eine Zahl `y0` funktioniert, verwenden Sie `np.zeros((N + 1,) + np.shape(y0))`: `np.shape` liefert für eine Zahl das leere Tupel `()` und für einen Vektor mit $n$ Einträgen das Tupel `(n,)`.
+- Bei einer Matrix `y` ist `y[i]` die Zeile mit dem Index `i`, also ein Vektor. Die Zeile `y[i + 1] = y[i] + h * k` funktioniert deshalb unverändert.
+- Die Funktion `F` muss ein NumPy-Array zurückgeben: Mit einer Liste rechnet `h * k` nicht komponentenweise.
+:::
+:::

@@ -1,0 +1,32 @@
+::: {#exr-ein-schritt-system}
+## Ein Schritt für ein System
+
+Für das Räuber-Beute-Modell aus der Aufgabe "Funktion eines Systems" verwenden wir die Parameter
+$$
+  a = 0.5, \quad b = 0.01, \quad c = 0.3 \quad\text{und}\quad d = 0.005.
+$$
+Die Zeit $t$ messen wir in Jahren, die Populationen in Tausend Tieren. Zum Zeitpunkt $t = 0$ gibt es 40 Tausend Hasen und 20 Tausend Füchse. Berechnen Sie mit der Schrittweite $h = 0.5$ jeweils einen Schritt mit dem Euler-Verfahren und mit dem Halbschrittverfahren.
+
+::: {.lm-solution}
+Euler-Verfahren
+$$
+\begin{aligned}
+  \mathbf{k} &= \mathbf{F}(0, \mathbf{y}_0) = \mmat{0.5 \cdot 40 - 0.01 \cdot 40 \cdot 20 \\ -0.3 \cdot 20 + 0.005 \cdot 40 \cdot 20} = \mmat{12 \\ -2} \\
+  \mathbf{y}_1 &= \mathbf{y}_0 + h \cdot \mathbf{k} = \mmat{40 \\ 20} + 0.5 \cdot \mmat{12 \\ -2} = \mmat{46 \\ 19}
+\end{aligned}
+$$
+
+Halbschrittverfahren
+$$
+\begin{aligned}
+  \mathbf{k}_1 &= \mathbf{F}(0, \mathbf{y}_0) = \mmat{12 \\ -2} \\
+  \mathbf{k}_2 &= \mathbf{F}(0 + 0.5 \cdot h, \mathbf{y}_0 + 0.5 \cdot h \cdot \mathbf{k}_1) = \mathbf{F}\left(0.25, \mmat{43 \\ 19.5}\right) = \mmat{13.115 \\ -1.6575} \\
+  \mathbf{y}_1 &= \mathbf{y}_0 + h \cdot \mathbf{k}_2 = \mmat{40 \\ 20} + 0.5 \cdot \mmat{13.115 \\ -1.6575} = \mmat{46.558 \\ 19.171}
+\end{aligned}
+$$
+
+**Zum Vergleich**
+
+Das Runge-Kutta-Verfahren mit sehr kleiner Schrittweite liefert nach einem halben Jahr 46.576 Tausend Hasen und 19.177 Tausend Füchse. Das Halbschrittverfahren liegt deutlich näher an diesen Werten als das Euler-Verfahren.
+:::
+:::

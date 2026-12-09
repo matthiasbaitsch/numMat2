@@ -1,0 +1,107 @@
+```{python}
+#| label: setup
+#| include: false
+%load_ext autoreload
+%autoreload 2
+
+import numpy as np
+import matplotlib.pyplot as plt
+from src.odesolve import *
+```
+
+::: {#exr-raeuber-beute}
+## Räuber-Beute-Modell
+
+Wir untersuchen das Räuber-Beute-Modell mit den Parametern aus der Aufgabe "Ein Schritt für ein System". Die Zeit $t$ messen wir in Jahren, die Populationen in Tausend Tieren. In der Funktion `F` steht `y[0]` für die Hasen und `y[1]` für die Füchse.
+
+```{python}
+a = 0.5
+b = 0.01
+c = 0.3
+d = 0.005
+
+
+def F(t, y):
+    return np.array([a * y[0] - b * y[0] * y[1], -c * y[1] + d * y[0] * y[1]])
+```
+
+### Populationen über der Zeit
+
+Lösen Sie das Anfangswertproblem mit 40 Tausend Hasen und 20 Tausend Füchsen zum Zeitpunkt $t = 0$ mit dem Runge-Kutta-Verfahren und $h = 0.1$ für die ersten 60 Jahre. Stellen Sie beide Populationen über der Zeit dar. Beschreiben Sie den Verlauf: Was passiert mit den Füchsen, wenn es viele Hasen gibt, und was mit den Hasen, wenn es viele Füchse gibt? Nach wie vielen Jahren wiederholt sich der Verlauf?
+
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+t, y = rungekutta(F, [0, 60], 0.1, [40, 20])
+
+plt.plot(t, y[:, 0], label="Hasen")
+plt.plot(t, y[:, 1], label="Füchse")
+plt.xlabel("$t$ in Jahren")
+plt.ylabel("Population in Tausend")
+plt.legend()
+plt.show()
+```
+
+Beide Populationen schwanken periodisch, der Verlauf wiederholt sich nach etwa 17.6 Jahren (die Hasen erreichen ihren Höchststand nach 5.3, 22.9, 40.4 und 58.0 Jahren). Gibt es viele Hasen, finden die Füchse viel Nahrung und vermehren sich, sie erreichen ihren Höchststand knapp drei Jahre nach den Hasen. Die vielen Füchse fressen mehr Hasen als nachkommen, die Hasen werden weniger. Danach finden die Füchse zu wenig Nahrung und werden ebenfalls weniger. Mit wenigen Füchsen erholen sich die Hasen, und alles beginnt von vorn.
+:::
+
+### Phasenbild
+
+Stellen Sie die Lösung als Kurve dar, mit der Zahl der Hasen auf der waagerechten und der Zahl der Füchse auf der senkrechten Achse. In welcher Richtung wird die Kurve durchlaufen? Was bedeutet es, dass die Kurve geschlossen ist?
+
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+plt.plot(y[:, 0], y[:, 1])
+plt.plot(y[0, 0], y[0, 1], "o", color="black")
+plt.xlabel("Hasen in Tausend")
+plt.ylabel("Füchse in Tausend")
+plt.show()
+```
+
+Die Kurve beginnt am schwarzen Punkt. Zu Beginn werden die Hasen mehr und die Füchse weniger, die Kurve wird also gegen den Uhrzeigersinn durchlaufen. Dass sie geschlossen ist, bedeutet: Nach einer Periode gibt es wieder genauso viele Hasen und Füchse wie zu Beginn, danach wiederholt sich alles, und die Kurve wird immer wieder durchlaufen.
+:::
+
+### Gleichgewicht
+
+Für $\text{🐇} = c/d$ Tausend Hasen und $\text{🦊} = a/b$ Tausend Füchse ist $\mathbf{F}(t, \mathbf{y}) = \mathbf{0}$. Was bedeutet das für die Populationen? Prüfen Sie Ihre Antwort mit einer Rechnung, die mit diesen Werten beginnt. Stellen Sie außerdem im Phasenbild die Lösungen für 40 Tausend Hasen und 20, 30, 40 und 50 Tausend Füchse zu Beginn zusammen mit dem Gleichgewicht dar.
+
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+t, y = rungekutta(F, [0, 60], 0.1, [c / d, a / b])
+print(y[-1])
+
+for fuechse in (20, 30, 40, 50):
+    t, y = rungekutta(F, [0, 20], 0.1, [40, fuechse])
+    plt.plot(y[:, 0], y[:, 1], label=f"{fuechse} Tausend Füchse")
+plt.plot(c / d, a / b, "o", color="black", label="Gleichgewicht")
+plt.xlabel("Hasen in Tausend")
+plt.ylabel("Füchse in Tausend")
+plt.legend()
+plt.show()
+```
+
+Mit 60 Tausend Hasen und 50 Tausend Füchsen ändern sich die Populationen nicht: Es kommen genauso viele Hasen nach, wie gefressen werden, und die Füchse finden genau so viel Nahrung, dass ihre Zahl gleich bleibt. Die Rechnung bestätigt das. Für andere Anfangswerte liegen die geschlossenen Kurven um das Gleichgewicht herum, je näher die Anfangswerte am Gleichgewicht liegen, desto kleiner sind die Schwankungen.
+:::
+
+::: {.callout-tip title="Tipps für Python"}
+- `y[:, 0]` ist die erste Spalte der Matrix `y` mit den Hasen zu allen Zeitpunkten, `y[:, 1]` die zweite Spalte mit den Füchsen.
+- Für mehrere Anfangswerte rechnen Sie in einer Schleife `for fuechse in (20, 30, 40, 50):` und plotten jede Lösung in dasselbe Bild.
+:::
+:::

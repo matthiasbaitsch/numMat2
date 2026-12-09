@@ -1,0 +1,35 @@
+::: {#exr-funktion-des-systems}
+## Funktion eines Systems
+
+Aus der Einführung kennen Sie das Räuber-Beute-Modell
+$$
+\begin{aligned}
+  \text{🐇}'(t) &= a \cdot \text{🐇}(t) - b \cdot \text{🐇}(t) \cdot \text{🦊}(t) \\
+  \text{🦊}'(t) &= -c \cdot \text{🦊}(t) + d \cdot \text{🐇}(t) \cdot \text{🦊}(t)
+\end{aligned}
+$$
+und den Einmassenschwinger als System erster Ordnung
+$$
+\begin{aligned}
+  u'(t) &= v(t) \\
+  v'(t) &= \frac{1}{m}\left(F_\mathrm{ext}(t) - c \, v(t) - k \, u(t) \right).
+\end{aligned}
+$$
+Schreiben Sie beide Systeme in der Form $\mathbf{y}'(t) = \mathbf{F}(t, \mathbf{y}(t))$: Geben Sie jeweils den Vektor $\mathbf{y}(t)$ der unbekannten Funktionen und die Funktion $\mathbf{F}$ an. Bei welchem der beiden Systeme hängt $\mathbf{F}$ von $t$ ab?
+
+::: {.lm-solution}
+Beim Räuber-Beute-Modell ist
+$$
+  \mathbf{y}(t) = \mmat{\text{🐇}(t) \\ \text{🦊}(t)}
+  \quad\text{und}\quad
+  \mathbf{F}(t, \mathbf{y}) = \mmat{a \, y_1 - b \, y_1 \, y_2 \\ -c \, y_2 + d \, y_1 \, y_2},
+$$
+beim Einmassenschwinger
+$$
+  \mathbf{y}(t) = \mmat{u(t) \\ v(t)}
+  \quad\text{und}\quad
+  \mathbf{F}(t, \mathbf{y}) = \mmat{y_2 \\ \frac{1}{m}\left(F_\mathrm{ext}(t) - c \, y_2 - k \, y_1 \right)}.
+$$
+Beim Einmassenschwinger hängt $\mathbf{F}$ über die äußere Kraft $F_\mathrm{ext}(t)$ von $t$ ab. Beim Räuber-Beute-Modell hängt die Änderung der Populationen nur von den Populationen selbst ab, nicht vom Zeitpunkt.
+:::
+:::

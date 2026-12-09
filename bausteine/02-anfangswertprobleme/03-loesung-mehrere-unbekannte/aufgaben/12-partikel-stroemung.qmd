@@ -1,0 +1,86 @@
+```{python}
+#| label: setup
+#| include: false
+%load_ext autoreload
+%autoreload 2
+
+import numpy as np
+import matplotlib.pyplot as plt
+from src.odesolve import *
+```
+
+::: {#exr-partikel-stroemung}
+## Weg eines Partikels
+
+Wir verfolgen das Partikel aus dem Skript, das sich zum Zeitpunkt $t = 0$ an der Stelle $\mathbf{x}_0 = (0, 0)\mtran$ befindet, bis es das Gebiet $[0, 20] \times [-5, 5]$ verlässt. Die Funktion `v` des Strömungsfelds kennen Sie aus der Aufgabe "Löser für Systeme".
+
+```{python}
+def v(t, x):
+    s = (50 - x[1] ** 2) / 50
+    return np.array([s * (2 + np.sin(x[0])), s * np.cos(np.pi / 10 * t) * np.sin(x[0])])
+```
+
+### Euler-Verfahren
+
+Berechnen Sie den Weg mit dem Euler-Verfahren und $\Delta t = \SI{2}{\second}$ für $0 \leq t \leq \SI{20}{\second}$. Stellen Sie die Positionen als Punkte im Gebiet dar, verbunden durch Linien, und vergleichen Sie mit der Abbildung im Skript. Zu welchem Zeitpunkt verlässt das Partikel das Gebiet?
+
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+t, x = euler(v, [0, 20], 2, [0, 0])
+print(np.c_[t, x])
+
+plt.plot(x[:, 0], x[:, 1], "o-")
+plt.xlim(0, 20)
+plt.ylim(-5, 5)
+plt.gca().set_aspect("equal")
+plt.xlabel("$x_1$")
+plt.ylabel("$x_2$")
+plt.show()
+```
+
+Nach $\SI{12}{\second}$ ist das Partikel bei $x_1 = 19.13$ noch im Gebiet, nach $\SI{14}{\second}$ bei $x_1 = 23.56$ hat es das Gebiet verlassen. Es verlässt das Gebiet also zwischen $\SI{12}{\second}$ und $\SI{14}{\second}$.
+:::
+
+### Runge-Kutta-Verfahren
+
+Berechnen Sie den Weg zusätzlich mit dem Runge-Kutta-Verfahren und $h = \SI{0.1}{\second}$ und stellen Sie beide Wege in einem Plot dar. Wann verlässt das Partikel nach dieser Rechnung das Gebiet? Wie gut ist die Näherung mit dem Euler-Verfahren?
+
+::: {.lm-scaffold}
+```{python}
+# TODO
+```
+:::
+
+::: {.lm-solution}
+```{python}
+t_rk, x_rk = rungekutta(v, [0, 20], 0.1, [0, 0])
+i = np.argmax(x_rk[:, 0] > 20)
+print(f"Runge-Kutta: verlässt das Gebiet bei t = {t_rk[i]:.1f} s")
+
+plt.plot(x[:, 0], x[:, 1], "o-", label="Euler, $\\Delta t = 2$ s")
+plt.plot(x_rk[:, 0], x_rk[:, 1], label="Runge-Kutta, $h = 0.1$ s")
+plt.plot(x_rk[::20, 0], x_rk[::20, 1], "o", color="tab:orange")
+plt.xlim(0, 20)
+plt.ylim(-5, 5)
+plt.gca().set_aspect("equal")
+plt.xlabel("$x_1$")
+plt.ylabel("$x_2$")
+plt.legend()
+plt.show()
+```
+
+Nach dem Runge-Kutta-Verfahren verlässt das Partikel das Gebiet nach etwa $\SI{11.5}{\second}$. Die Punkte des Euler-Verfahrens liegen teilweise deutlich neben diesem Weg, nach $\SI{4}{\second}$ zum Beispiel um etwa $\SI{1}{\metre}$ (Punkte auf dem Weg nach dem Runge-Kutta-Verfahren alle $\SI{2}{\second}$). Das Euler-Verfahren mit dieser großen Schrittweite gibt den Weg nur grob wieder.
+:::
+
+::: {.callout-tip title="Tipps für Python"}
+- `x[:, 0]` ist die erste Spalte der Matrix `x`, also die Koordinaten $x_1$ zu allen Zeitpunkten, `x[:, 1]` die zweite Spalte mit den Koordinaten $x_2$.
+- Wie in der Aufgabe "Auskühlen eines Einfamilienhauses" im vorigen Aufgabenblatt liefert `np.argmax(x[:, 0] > 20)` den Index des ersten Zeitpunkts, an dem das Partikel rechts aus dem Gebiet herausgeflossen ist.
+- Mit `plt.gca().set_aspect("equal")` haben beide Achsen denselben Maßstab.
+:::
+:::

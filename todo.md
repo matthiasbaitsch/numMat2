@@ -24,7 +24,7 @@
 | 05 | Stabtragwerke | Postprocessing | – | – | 2.0 Blatt 4 (Darstellung, Anwendungen) |
 | 01 | Anfangswertprobleme | Einführung | `a-01` (Einleitung) | | |
 | 02 | Anfangswertprobleme | Lösung für eine unbekannte Funktion | `a-01` | vor-corona `02-awps` | 2.0 Blatt 5 |
-| 03 | Anfangswertprobleme | Lösung für mehrere unbekannte Funktionen | `a-03` | – | 1.0 Blatt 8 |
+| 03 | Anfangswertprobleme | Lösung für mehrere unbekannte Funktionen | `a-03` | – | 2.0 Blatt 6 (Löser für Systeme), 2.0 Einmassenschwinger |
 | 04 | Anfangswertprobleme | Genauigkeit und Startwerte | – | NM A 5 | 2.0 Blatt 6 (ohne Van der Pol) |
 | 01 | Wärmeleitung | Grundlagen | – | NM W 01–03 | 2.0 Blatt 7 |
 | 02 | Wärmeleitung | Stabilität | – | NM W 04 | 2.0 Blatt 7 (implizites Euler) |
@@ -39,14 +39,7 @@ Je Thema: Skript · Folien · Aufgaben (mit Python-Musterlösung)
 - [ ]  Stabtragwerke 05 Postprocessing: Skript · ~~Aufgaben~~
 - [X]  Anfangswertprobleme 02 Lösung für eine unbekannte Funktion: ~~Skript~~ · ~~Folien~~ · ~~Aufgaben~~
 - [X]  Geparkt: Massepunkte: ~~Skript~~ · ~~Folien~~ · ~~Aufgaben~~
-- [ ]  Anfangswertprobleme 03 Lösung für mehrere unbekannte Funktionen: ~~Skript~~ (ohne Anwendungen) · Folien · Aufgaben
-  - Folien: `../../numMat/99-vor-corona/03-notizen/03-dynamik-massepunkte.pdf` Seiten 3, 4 (Einmassenschwinger als
-    System erster Ordnung, Beispiel) und 9 (Mehrmassenschwinger) als eigene Datei, z.B.
-    `NM A 3 Massepunktsysteme.pdf` (Dateinamen in `c/notizen` müssen eindeutig sein)
-  - Aufgaben: 1.0 Blatt 8 (SEIR-Modell, Zweimassenschwinger, Musterlösung in `uebungsblatt-08/`); 2.0 Blatt 6
-    Abschnitt "Erweiterung Programmcode" (Löser für Systeme)
-  - Python: `odesolve.py` aus Anfangswertprobleme 02 kopieren, die Löser können schon Vektoren als Anfangswert; Einmassenschwinger aus
-    `../../numMat_2.0/01-uebungsaufgaben/musterloesungen/anfangswertprobleme-julia/einmassenschwinger.qmd`
+- [X]  Anfangswertprobleme 03 Lösung für mehrere unbekannte Funktionen: ~~Skript~~ (ohne Anwendungen) · ~~Folien~~ (aus dem Skript, ohne Notizen) · ~~Aufgaben~~ (Löser für Systeme, Partikel in der Strömung, Räuber-Beute-Modell, Einmassenschwinger; ohne SEIR-Modell und Zweimassenschwinger aus 1.0 Blatt 8)
 - [ ]  Anfangswertprobleme 04 Genauigkeit und Startwerte: Folien · Aufgaben
   - Folien: Notiz NM A 5 Eigenschaften (`../../numMat/03-notizen-videos/NM A 5 Eigenschaften.pdf`), Seite 16 von
     `03-dynamik-massepunkte.pdf` (Abhängigkeit von Startwerten)
@@ -65,8 +58,7 @@ Je Thema: Skript · Folien · Aufgaben (mit Python-Musterlösung)
 ## Inhalte langfristig
 
 - [ ]  Skripttexte für Anfangswertprobleme 04 und Wärmeleitung 01–02 schreiben (bisher nur Notizen)
-- [ ]  Skript Anfangswertprobleme 03: Abschnitt Anwendungen schreiben (SEIR-Modell, Massepunktsysteme wie Zweimassenschwinger und
-  Doppelpendel als System erster Ordnung), Material: Videos A 4, 1.0 Blatt 8
+- [ ]  Skript Anfangswertprobleme 03: Abschnitt Anwendungen schreiben, passend zu den Aufgaben: Räuber-Beute-Modell und Einmassenschwinger (beide aus der Einführung, dort ohne Zahlen), kein SEIR-Modell und keine Massepunktsysteme; Material: Aufgaben "Räuber-Beute-Modell" und "Einmassenschwinger" in `aufgaben/13-…` und `14-…`
 - [X]  Neue Notizen für Anfangswertprobleme 02 (Lösung für eine unbekannte Funktion): `02 - Lösung für eine unbekannte Funktion.pdf`
 - [ ]  Videos für Anfangswertprobleme 02 (Lösung für eine unbekannte Funktion) aufnehmen (fehlen in der Playlist)
 - [ ]  Videos mit Matlab (A 4.2.3, A 4.2.5, A 5.2.2, A 5.2.4) durch Python-Fassungen ersetzen
