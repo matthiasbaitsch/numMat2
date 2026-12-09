@@ -7,6 +7,17 @@ project:
 metadata-files:
   - ../_common.yml
 
+engine: jupyter
+jupyter: python3
+
+execute:
+  echo: false
+  daemon: 3600
+  freeze: auto
+
+fig-align: center
+fig-format: svg
+
 subtitle: Numerische Mathematik
 
 # Seiten der handschriftlichen Notizen als Folien ohne Rand: #notiz("notizen/x.pdf", 3)
